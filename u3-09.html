@@ -160,7 +160,15 @@ img.responsive{max-width:100%;height:auto;max-height:420px;object-fit:contain;bo
   .hamburger{display:block}
   .main{padding:16px}
   .nav-prev-next{grid-template-columns:1fr}
-  .topbar h1{font-size:13px}
+  .topbar{padding:10px 12px;gap:8px}
+  .topbar .logo{width:38px;height:38px;font-size:18px;border-radius:9px;flex-shrink:0}
+  .topbar h1{font-size:13px;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62vw}
+  .topbar p{font-size:11px;margin:1px 0 0;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:62vw}
+  .topbar .icon-btn{padding:6px 9px;font-size:14px}
+}
+@media(max-width:420px){
+  .topbar p{display:none}
+  .topbar h1{max-width:58vw}
 }
 @media print{
   .sidebar,.topbar .icon-btn,.tabs,.btn-row,#toTop{display:none!important}
@@ -174,8 +182,8 @@ img.responsive{max-width:100%;height:auto;max-height:420px;object-fit:contain;bo
   <button class="icon-btn hamburger" id="hamburger" aria-label="Menu">☰</button>
   <div class="logo">🔌</div>
   <div>
-    <h1>Ahmednagar Jilha Maratha Vidya Prasarak Samaj's NEP 2.0 New Arts, Commerce and Science College, Ahmednagar (Autonomous)</h1>
-    <p>B.Sc. Electronic Science III (Major) • Embedded System Design • DSC-18 (BSES363T) • Semester VI • NEP 2.0 • ATmega16</p>
+    <h1>Embedded System Design — DSC-18 (BSES363T)</h1>
+    <p>B.Sc. Electronic Science III (Major) • Sem VI • ATmega16</p>
   </div>
   <div class="spacer"></div>
   <button class="icon-btn" id="themeBtn" title="Dark / Light mode">🌙</button>
