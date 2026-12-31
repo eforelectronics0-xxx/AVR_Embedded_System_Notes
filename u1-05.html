@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1.5 Embedded System Architecture | Embedded System Design — B.Sc. Electronic Science Sem VI</title>
+<meta name="description" content="Detailed notes for Embedded System Design (DSC-18 BSES363T) — NEP 2.0 New Arts, Commerce and Science College, Ahmednagar (Autonomous)">
+<style>/* Embedded System Design - Interactive Notes Theme */
+:root{
+  --navy:#0f2a44; --navy2:#14365e; --saffron:#f59e0b; --saffron2:#ff9933;
+  --teal:#0d9488; --bg:#f4f6fb; --card:#ffffff; --text:#1e293b; --muted:#64748b;
+  --border:#e2e8f0; --code-bg:#0f172a; --code-text:#e2e8f0;
+  --green:#16a34a; --red:#dc2626; --blue:#2563eb;
+  --radius:14px; --shadow:0 4px 24px rgba(15,42,68,.08);
+}
+[data-theme="dark"]{
+  --bg:#0b1220; --card:#111c30; --text:#e2e8f0; --muted:#94a3b8;
+  --border:#1e3a5f; --code-bg:#020617; --shadow:0 4px 24px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+/* Top header */
+.topbar{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:14px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.2)}
+.topbar .logo{width:48px;height:48px;background:var(--saffron);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.topbar h1{font-size:15px;margin:0;line-height:1.3}
+.topbar p{margin:2px 0 0;font-size:12px;opacity:.85}
+.topbar .spacer{flex:1}
+.icon-btn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:10px;padding:8px 12px;cursor:pointer;font-size:16px}
+.icon-btn:hover{background:rgba(255,255,255,.25)}
+.hamburger{display:none}
+/* Layout */
+.layout{display:flex;max-width:1400px;margin:0 auto;min-height:calc(100vh - 76px)}
+.sidebar{width:300px;flex-shrink:0;background:var(--card);border-right:1px solid var(--border);padding:16px;position:sticky;top:76px;height:calc(100vh - 76px);overflow-y:auto}
+.sidebar h3{margin:8px 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.search-box{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);margin-bottom:12px}
+.unit-group{margin-bottom:14px}
+.unit-title{background:var(--navy);color:#fff;padding:9px 12px;border-radius:10px;font-weight:700;font-size:13px;display:flex;justify-content:space-between;align-items:center}
+.unit-title span{background:var(--saffron);color:#111;font-size:11px;padding:2px 8px;border-radius:20px}
+.side-link{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border-radius:10px;color:var(--text);font-size:13.5px;border:1px solid transparent}
+.side-link:hover{background:var(--bg);text-decoration:none}
+.side-link.active{background:#fff7ed;border-color:#fed7aa;color:#9a3412;font-weight:700}
+[data-theme="dark"] .side-link.active{background:#1e293b;color:#fdba74;border-color:#334155}
+.side-link .num{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:1px 7px;font-size:11px;flex-shrink:0;margin-top:1px}
+.side-link.done .num{background:var(--green);color:#fff;border-color:var(--green)}
+.progress-wrap{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:14px}
+.progress-bar{height:10px;background:var(--border);border-radius:20px;overflow:hidden;margin-top:8px}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--green));width:0%;transition:width .4s}
+.main{flex:1;padding:22px 26px;min-width:0}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin-bottom:18px}
+.breadcrumb{font-size:12.5px;color:var(--muted);margin-bottom:10px}
+.breadcrumb a{color:var(--teal);font-weight:600}
+h2.page-title{margin:0 0 6px;font-size:26px;color:var(--navy)}
+[data-theme="dark"] h2.page-title{color:#fff}
+.subtitle{color:var(--muted);margin:0 0 14px}
+.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.meta-box{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:12px;text-align:center}
+.meta-box b{display:block;font-size:18px;color:var(--navy)}
+[data-theme="dark"] .meta-box b{color:#fff}
+.meta-box span{font-size:12px;color:var(--muted)}
+/* Tabs */
+.tabs{display:flex;gap:8px;margin:16px 0;flex-wrap:wrap}
+.tab-btn{padding:10px 18px;border-radius:30px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;font-weight:700}
+.tab-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.brief-box{background:#fffbeb;border:1px solid #fde68a;border-left:6px solid var(--saffron);border-radius:12px;padding:16px}
+[data-theme="dark"] .brief-box{background:#1c1917;border-color:#78350f}
+.brief-box h4{margin:0 0 8px;color:#92400e}
+[data-theme="dark"] .brief-box h4{color:#fbbf24}
+h3.sec{color:var(--navy);border-bottom:3px solid var(--saffron);padding-bottom:6px;margin:22px 0 12px}
+[data-theme="dark"] h3.sec{color:#fff}
+h4.sub{color:var(--teal);margin:16px 0 8px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th{background:var(--navy);color:#fff;padding:10px;text-align:left}
+td{padding:9px 10px;border:1px solid var(--border)}
+tr:nth-child(even) td{background:var(--bg)}
+/* Code */
+.code-wrap{position:relative;margin:12px 0}
+.code-head{display:flex;justify-content:space-between;align-items:center;background:#1e293b;color:#fff;padding:8px 12px;border-radius:10px 10px 0 0;font-size:12px}
+.copy-btn{background:var(--saffron);border:none;color:#111;padding:5px 12px;border-radius:8px;cursor:pointer;font-weight:700;font-size:12px}
+pre{background:var(--code-bg);color:var(--code-text);padding:16px;border-radius:0 0 10px 10px;overflow-x:auto;font-size:13px;line-height:1.6;margin:0}
+code{font-family:Consolas,'Courier New',monospace}
+.inline-code{background:var(--bg);border:1px solid var(--border);padding:2px 7px;border-radius:6px;font-size:13px}
+/* Diagrams - CSS block diagrams */
+.diagram{background:linear-gradient(180deg,#f8fafc,#eff6ff);border:2px dashed #93c5fd;border-radius:16px;padding:20px;margin:16px 0;text-align:center}
+[data-theme="dark"] .diagram{background:#0f172a;border-color:#334155}
+.diagram-title{font-weight:800;color:var(--navy);margin-bottom:14px}
+[data-theme="dark"] .diagram-title{color:#fff}
+.d-row{display:flex;gap:12px;justify-content:center;align-items:stretch;flex-wrap:wrap}
+.d-col{display:flex;flex-direction:column;gap:12px;align-items:center}
+.d-box{background:#fff;border:2px solid var(--navy);border-radius:12px;padding:12px 14px;min-width:130px;flex:1;max-width:220px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+[data-theme="dark"] .d-box{background:#1e293b;color:#fff}
+.d-box b{display:block;font-size:14px}
+.d-box span{font-size:12px;color:var(--muted)}
+.d-box.cpu{background:var(--navy);color:#fff;border-color:var(--navy)}
+.d-box.cpu span{color:#bfdbfe}
+.d-box.mem{background:#fef3c7;border-color:#d97706}
+.d-box.io{background:#dcfce7;border-color:#16a34a}
+.d-box.peri{background:#e0e7ff;border-color:#4f46e5}
+.d-arrow{font-size:22px;color:var(--navy);align-self:center;font-weight:900}
+.d-arrow-v{font-size:20px;color:var(--navy);line-height:1}
+.d-note{font-size:12px;color:var(--muted);margin-top:10px}
+.bus-line{height:4px;background:var(--navy);border-radius:4px;margin:10px 0;position:relative}
+.bus-line::after{content:'BUS';position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:var(--saffron);color:#111;font-size:10px;font-weight:800;padding:1px 8px;border-radius:10px}
+.pin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:10px}
+.pin{background:#fff;border:1px solid var(--border);border-radius:10px;padding:8px;font-size:12px}
+[data-theme="dark"] .pin{background:#1e293b}
+.pin b{color:var(--navy)}
+[data-theme="dark"] .pin b{color:#fbbf24}
+img.responsive{max-width:100%;height:auto;max-height:420px;object-fit:contain;border-radius:12px;border:1px solid var(--border);display:block;margin:12px auto}
+.img-caption{text-align:center;font-size:12.5px;color:var(--muted);margin-top:-6px}
+.img-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.img-card{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:10px;margin:18px 0}
+.img-card img{width:100%;height:auto;max-height:380px;object-fit:contain;border-radius:8px;display:block;margin:0 auto}
+.img-card p{font-size:12.5px;margin:8px 0 0;text-align:center;color:var(--muted)}
+/* MCQ */
+.mcq{border:1px solid var(--border);border-radius:12px;padding:14px;margin:12px 0;background:var(--bg)}
+.mcq p{margin:0 0 10px;font-weight:700}
+.opt{display:block;padding:8px 12px;border:1px solid var(--border);border-radius:10px;margin:6px 0;cursor:pointer;background:var(--card)}
+.opt:hover{border-color:var(--teal)}
+.opt.correct{background:#dcfce7;border-color:var(--green);color:#14532d}
+.opt.wrong{background:#fee2e2;border-color:var(--red);color:#7f1d1d}
+.mcq-feedback{font-size:13px;margin-top:8px;font-weight:700}
+.keypoints{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:16px}
+[data-theme="dark"] .keypoints{background:#052e16;border-color:#065f46}
+.assignment{background:#fdf2f8;border:1px solid #fbcfe8;border-radius:12px;padding:18px}
+[data-theme="dark"] .assignment{background:#1e1b2e;border-color:#4c1d95}
+.assignment h3{margin-top:0;color:#9d174d}
+[data-theme="dark"] .assignment h3{color:#f9a8d4}
+.assignment ol li{margin:8px 0}
+.btn{display:inline-block;padding:10px 18px;border-radius:10px;font-weight:700;cursor:pointer;border:none;font-size:14px}
+.btn-primary{background:var(--navy);color:#fff}
+.btn-saffron{background:var(--saffron);color:#111}
+.btn-outline{background:transparent;border:2px solid var(--navy);color:var(--navy)}
+[data-theme="dark"] .btn-outline{border-color:#fff;color:#fff}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.nav-prev-next{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.nav-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px}
+.nav-card:hover{border-color:var(--saffron);text-decoration:none}
+.nav-card small{color:var(--muted);display:block}
+.nav-card b{color:var(--navy)}
+[data-theme="dark"] .nav-card b{color:#fff}
+.footer{background:var(--navy);color:#fff;text-align:center;padding:22px;margin-top:30px;font-size:13px}
+.footer a{color:#fbbf24}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.toc-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+.toc-card h4{margin:0 0 8px;color:var(--navy)}
+[data-theme="dark"] .toc-card h4{color:#fff}
+.toc-card ul{margin:8px 0;padding-left:18px;font-size:13.5px}
+.toc-card li{margin:4px 0}
+.badge{display:inline-block;background:var(--saffron);color:#111;font-size:11px;font-weight:800;padding:3px 10px;border-radius:20px}
+.badge-teal{background:var(--teal);color:#fff}
+.badge-navy{background:var(--navy);color:#fff}
+#toTop{position:fixed;right:18px;bottom:18px;width:48px;height:48px;border-radius:50%;background:var(--saffron);border:none;font-size:20px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);display:none;z-index:99}
+.check-done{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-top:12px;cursor:pointer;font-size:14px}
+@media(max-width:900px){
+  .sidebar{position:fixed;left:0;top:0;height:100vh;z-index:200;transform:translateX(-100%);transition:transform .3s;box-shadow:4px 0 20px rgba(0,0,0,.2)}
+  .sidebar.open{transform:translateX(0)}
+  .hamburger{display:block}
+  .main{padding:16px}
+  .nav-prev-next{grid-template-columns:1fr}
+  .topbar h1{font-size:13px}
+}
+@media print{
+  .sidebar,.topbar .icon-btn,.tabs,.btn-row,#toTop{display:none!important}
+  .main{padding:0}
+  .card{box-shadow:none;border:none}
+}
+</style>
+</head>
+<body data-page="1-05">
+<header class="topbar">
+  <button class="icon-btn hamburger" id="hamburger" aria-label="Menu">☰</button>
+  <div class="logo">🔌</div>
+  <div>
+    <h1>Ahmednagar Jilha Maratha Vidya Prasarak Samaj's NEP 2.0 New Arts, Commerce and Science College, Ahmednagar (Autonomous)</h1>
+    <p>B.Sc. Electronic Science III (Major) • Embedded System Design • DSC-18 (BSES363T) • Semester VI • NEP 2.0 • ATmega16</p>
+  </div>
+  <div class="spacer"></div>
+  <button class="icon-btn" id="themeBtn" title="Dark / Light mode">🌙</button>
+  <button class="icon-btn" id="printBtn" title="Print notes">🖨️</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="progress-wrap"><b style="font-size:13px">📚 Your Progress</b><div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div><div id="progressText" style="font-size:12px;color:var(--muted);margin-top:6px">0 topics completed</div></div>
+<input class="search-box" id="searchBox" type="text" placeholder="🔍 Search topics...">
+<h3>📖 All Topics (45 Pages)</h3>
+<div class="unit-group">
+<a href="unit1.html" class="unit-title" style="text-decoration:none">Unit I — Introduction to Embedded System & Microcontroller <span>Open →</span></a>
+<a href="u1-01.html" class="side-link" data-id="1-01"><span class="num">1.1</span><span>Introduction to Embedded System</span></a>
+<a href="u1-02.html" class="side-link" data-id="1-02"><span class="num">1.2</span><span>Characteristics of Embedded Systems</span></a>
+<a href="u1-03.html" class="side-link" data-id="1-03"><span class="num">1.3</span><span>Elements of Embedded Systems</span></a>
+<a href="u1-04.html" class="side-link" data-id="1-04"><span class="num">1.4</span><span>Applications of Embedded Systems</span></a>
+<a href="u1-05.html" class="side-link active" data-id="1-05"><span class="num">1.5</span><span>Embedded System Architecture</span></a>
+<a href="u1-06.html" class="side-link" data-id="1-06"><span class="num">1.6</span><span>Classification of Embedded Systems</span></a>
+<a href="u1-07.html" class="side-link" data-id="1-07"><span class="num">1.7</span><span>Challenges and Design Issues</span></a>
+<a href="u1-08.html" class="side-link" data-id="1-08"><span class="num">1.8</span><span>Microcontroller: Introduction, Classification, Applications & MCU vs MPU</span></a>
+<a href="u1-09.html" class="side-link" data-id="1-09"><span class="num">1.9</span><span>Embedded Processors, CISC vs RISC, Von Neumann vs Harvard</span></a>
+</div>
+<div class="unit-group">
+<a href="unit2.html" class="unit-title" style="text-decoration:none">Unit II — Architecture of AVR Microcontroller (ATmega16) <span>Open →</span></a>
+<a href="u2-01.html" class="side-link" data-id="2-01"><span class="num">2.1</span><span>Overview of AVR Family, Features, Classification</span></a>
+<a href="u2-02.html" class="side-link" data-id="2-02"><span class="num">2.2</span><span>AVR (ATmega16) Architecture</span></a>
+<a href="u2-03.html" class="side-link" data-id="2-03"><span class="num">2.3</span><span>General Purpose Registers in AVR</span></a>
+<a href="u2-04.html" class="side-link" data-id="2-04"><span class="num">2.4</span><span>Status Register (SREG)</span></a>
+<a href="u2-05.html" class="side-link" data-id="2-05"><span class="num">2.5</span><span>Program Counter</span></a>
+<a href="u2-06.html" class="side-link" data-id="2-06"><span class="num">2.6</span><span>Data Memory, Program ROM, EEPROM, Flash ROM</span></a>
+<a href="u2-07.html" class="side-link" data-id="2-07"><span class="num">2.7</span><span>ALU and I/O Ports</span></a>
+<a href="u2-08.html" class="side-link" data-id="2-08"><span class="num">2.8</span><span>Peripherals in AVR (ATmega16)</span></a>
+<a href="u2-09.html" class="side-link" data-id="2-09"><span class="num">2.9</span><span>Timer: Introduction, Timer vs Counter, SFRs, Delay Calculation</span></a>
+<a href="u2-10.html" class="side-link" data-id="2-10"><span class="num">2.10</span><span>Basics of Serial Communication</span></a>
+<a href="u2-11.html" class="side-link" data-id="2-11"><span class="num">2.11</span><span>USART Operation and SFRs</span></a>
+<a href="u2-12.html" class="side-link" data-id="2-12"><span class="num">2.12</span><span>I2C and SPI: Specifications, Bus Signals, Master-Slave, SFRs</span></a>
+</div>
+<div class="unit-group">
+<a href="unit3.html" class="unit-title" style="text-decoration:none">Unit III — AVR Programming in C (ATmega16) <span>Open →</span></a>
+<a href="u3-01.html" class="side-link" data-id="3-01"><span class="num">3.1</span><span>Basic Structure of AVR C Program</span></a>
+<a href="u3-02.html" class="side-link" data-id="3-02"><span class="num">3.2</span><span>Concept of IDE</span></a>
+<a href="u3-03.html" class="side-link" data-id="3-03"><span class="num">3.3</span><span>Data Types, Operators, Library Files</span></a>
+<a href="u3-04.html" class="side-link" data-id="3-04"><span class="num">3.4</span><span>Delay Functions and Bitwise Operation Syntax</span></a>
+<a href="u3-05.html" class="side-link" data-id="3-05"><span class="num">3.5</span><span>Simple C Programs: Data Transfer, Arithmetic, Decision, Conversion</span></a>
+<a href="u3-06.html" class="side-link" data-id="3-06"><span class="num">3.6</span><span>Programming Timers 0, 1 and 2</span></a>
+<a href="u3-07.html" class="side-link" data-id="3-07"><span class="num">3.7</span><span>Serial Port Programming (USART)</span></a>
+<a href="u3-08.html" class="side-link" data-id="3-08"><span class="num">3.8</span><span>Programming I2C</span></a>
+<a href="u3-09.html" class="side-link" data-id="3-09"><span class="num">3.9</span><span>Programming SPI</span></a>
+</div>
+<div class="unit-group">
+<a href="unit4.html" class="unit-title" style="text-decoration:none">Unit IV — Interfacing & Applications (ATmega16) <span>Open →</span></a>
+<a href="u4-01.html" class="side-link" data-id="4-01"><span class="num">4.1</span><span>LED Interfacing</span></a>
+<a href="u4-02.html" class="side-link" data-id="4-02"><span class="num">4.2</span><span>Push Button Interfacing</span></a>
+<a href="u4-03.html" class="side-link" data-id="4-03"><span class="num">4.3</span><span>Buzzer Interfacing</span></a>
+<a href="u4-04.html" class="side-link" data-id="4-04"><span class="num">4.4</span><span>Seven Segment Display Interfacing</span></a>
+<a href="u4-05.html" class="side-link" data-id="4-05"><span class="num">4.5</span><span>Thumbwheel Switch Interfacing</span></a>
+<a href="u4-06.html" class="side-link" data-id="4-06"><span class="num">4.6</span><span>DC Motor Interfacing</span></a>
+<a href="u4-07.html" class="side-link" data-id="4-07"><span class="num">4.7</span><span>Stepper Motor Interfacing</span></a>
+<a href="u4-08.html" class="side-link" data-id="4-08"><span class="num">4.8</span><span>Relay Interfacing</span></a>
+<a href="u4-09.html" class="side-link" data-id="4-09"><span class="num">4.9</span><span>16×2 LCD Interfacing</span></a>
+<a href="u4-10.html" class="side-link" data-id="4-10"><span class="num">4.10</span><span>DAC Interfacing (Waveform Generation)</span></a>
+<a href="u4-11.html" class="side-link" data-id="4-11"><span class="num">4.11</span><span>Case Study: Traffic Light Controller</span></a>
+<a href="u4-12.html" class="side-link" data-id="4-12"><span class="num">4.12</span><span>Case Study: Single Digit Event Counter (Opto + SSD)</span></a>
+<a href="u4-13.html" class="side-link" data-id="4-13"><span class="num">4.13</span><span>Case Study: Real Time Clock (DS1307)</span></a>
+<a href="u4-14.html" class="side-link" data-id="4-14"><span class="num">4.14</span><span>Case Study: Temperature Monitoring (LM35)</span></a>
+<a href="u4-15.html" class="side-link" data-id="4-15"><span class="num">4.15</span><span>Case Study: Smartphone Controlled (HC-05 Bluetooth)</span></a>
+</div>
+<div style="margin-top:14px;padding:12px;background:var(--bg);border-radius:12px;font-size:12.5px"><b>📚 Books</b><ul style="margin:8px 0;padding-left:18px"><li>Mazidi et al. (PHI)</li><li>Raj Kamal (Pearson)</li><li>K. V. Shibu (TMH)</li><li>Gadre (McGraw Hill)</li><li>Vahid & Givargis</li></ul></div></aside>
+  <main class="main">
+    <div class="breadcrumb"><a href="index.html">Home</a> › <a href="unit1.html">Unit 1</a> › Topic 1.5</div>
+    <div class="card">
+      <h2 class="page-title">1.5 Embedded System Architecture</h2>
+      <p class="subtitle">Unit I — Introduction to Embedded System & Microcontroller</p>
+      <div class="meta-grid"><div class="meta-box"><b>DSC-18</b><span>BSES363T • 2 Credits</span></div><div class="meta-box"><b>ATmega16</b><span>40-pin AVR MCU</span></div><div class="meta-box"><b>1.5</b><span>Topic Number</span></div><div class="meta-box"><b>Sem VI</b><span>CIE 30 / ESE 50</span></div></div>
+<div class="tabs"><button class="tab-btn active" id="detailBtn">📖 Detailed Notes (Full Text)</button><button class="tab-btn" id="briefBtn">⚡ Brief Summary</button></div>
+<div id="detailBox"><p>The <b>architecture</b> of an embedded system describes how its hardware and software components are organised and interconnected. At the highest level the system consists of three cooperating layers: the <b>hardware platform</b> (processor, memory, I/O, clocks, power), the <b>system software / firmware layer</b> (startup code, hardware abstraction and device drivers, interrupt service routines, optionally a real-time operating system), and the <b>application layer</b> (the product-specific control algorithm and user interface). In small microcontroller systems such as those built around the ATmega16, the boundary between these layers is thin: the application often accesses hardware registers directly, and there is no separate operating system — a single compiled program (the firmware) contains all layers.</p>
+<p>The classical hardware architecture of a computer system has a <b>central processing unit (CPU)</b> connected to memory and I/O devices through three groups of signal lines called <b>buses</b>: the <b>address bus</b> (selects a memory location or I/O register), the <b>data bus</b> (carries the bits being read or written) and the <b>control bus</b> (carries read/write strobe,clock and interrupt signals). The ATmega16 uses an 8-bit data bus and a 16-bit address space organised as separate program and data spaces under the <b>Harvard architecture</b>. Its CPU contains the Arithmetic Logic Unit (ALU), the 32 general-purpose registers, the Status Register (SREG), the Program Counter (PC) and control logic.</p>
+<p>Memory in an embedded architecture must be mapped so that the CPU can distinguish program instructions, data variables and peripheral registers. In the ATmega16, <b>program memory</b> is 16 KB (8K words) of Flash addressed from 0x0000, including the interrupt-vector table at the beginning; <b>data memory</b> is a linear 16-bit address space containing register file (0x0000–0x001F), I/O register space (0x0020–0x005F, including the 64 standard peripheral SFRs), extended I/O space (0x0060–0x00FF) and 1 KB internal SRAM (0x0100–0x04FF); and <b>EEPROM</b> is a separate 512-byte non-volatile space accessed through the EEDR/EEAR/EECR registers rather than directly in the data address space. This map is fundamental to writing correct C and assembly code.</p>
+<figure class="img-card"><img class="responsive" src="images/atmega-block.jpg" alt="Embedded System Architecture"><figcaption class="img-caption">ATmega16 microcontroller as the core of an embedded system</figcaption></figure>
+<p><b>Input/output architecture</b> determines how the processor exchanges data with the outside world. The ATmega16 has four 8-bit bidirectional ports — PORTA, PORTB, PORTC and PORTD — each with three associated 8-bit registers: <b>DDRx</b> (Data Direction Register: 0 = input, 1 = output), <b>PORTx</b> (output latch / input pull-up enable) and <b>PINx</b> (read the actual pin level). I/O devices may be connected through <b>polling</b>, where the firmware repeatedly checks a status flag in a loop, or through <b>interrupts</b>, where a hardware event forces the CPU to save its context and jump to an interrupt vector. Interrupts give much better CPU efficiency and response time for asynchronous events such as a key press or incoming serial byte. Many peripherals also use <b>DMA</b> in larger processors, though the ATmega16 relies on CPU-managed interrupts.</p>
+<figure class="img-card"><img class="responsive" src="images/embedded-architecture.png" alt="Embedded System Architecture"><figcaption class="img-caption">Embedded system architecture with processor, memory and I/O</figcaption></figure>
+<p>The <b>software architecture</b> of a typical ATmega16 application begins with reset: the Program Counter is set to 0x0000, the stack pointer is initialised to the top of SRAM, I/O ports, timers, ADC and serial modules are configured by writing their SFRs, global interrupts are enabled with <code>sei()</code>, and execution enters the main <code>while(1)</code> super-loop. Urgent events are handled by ISRs written with <code>ISR(TIMER0_OVF_vect)</code> or <code>ISR(USART_RXC_vect)</code> etc., which must be short and must declare shared variables as <code>volatile</code>. For more complex products a lightweight <b>RTOS</b> (FreeRTOS, RTUIDI) provides task scheduling, semaphores and queues, but a bare-metal super-loop plus interrupts is sufficient for most 8-bit AVR applications and is the model used in this course.</p>
+<p><b>Communication architecture</b> links the embedded system to other systems or peripherals. On the ATmega16, <b>USART</b> (PD0/RXD, PD1/TXD) provides full-duplex asynchronous serial communication for a PC terminal or HC-05 Bluetooth module; <b>I2C / TWI</b> (PC0/SCL, PC1/SDA) is a two-wire, multi-master bus used with the DS1307 RTC and EEPROM; and <b>SPI</b> (PB4/SS, PB5/MOSI, PB6/MISO, PB7/SCK) is a fast synchronous bus used for displays, ADCs and memory. Choosing a bus involves trade-offs in pin count, speed, distance, addressing and error handling.</p>
+<p><b>Power and clock architecture</b> complete the picture. The ATmega16 requires a 4.5–5.5 V supply (full speed) and generates internal clock domains from an external crystal or internal RC oscillator; peripheral clocks can be gated in sleep modes. A power-on reset circuit, brown-out detector and watchdog timer supervise correct startup and recovery from faults. Good embedded architecture also considers <b>partitioning</b>: deciding which functions are implemented in hardware (for speed, isolation or safety, e.g. a relay driver or hardware PWM) and which in software (for flexibility, e.g. a control law or protocol state machine). A well-partitioned design meets timing and cost targets while remaining easy to test and modify.</p>
+<div class="diagram"><div class="diagram-title">Embedded System Architecture (ATmega16-Based)</div><div class="d-col"><div class="d-box"><b>Application Layer</b><span class="sub">Control algorithm, user logic, display update</span></div><div class="d-arrow-v">↕</div><div class="d-box"><b>Firmware / Driver Layer</b><span class="sub">Startup code, PORT/ADC/Timer/UART/I2C/SPI drivers, ISRs</span></div><div class="d-arrow-v">↕</div><div class="d-row"><div class="d-box"><b>CPU + ALU</b><span class="sub">RISC core, 32 registers, SREG, PC</span></div><div class="d-box"><b>Memory</b><span class="sub">16 KB Flash, 1 KB SRAM, 512 B EEPROM</span></div><div class="d-box"><b>Peripherals</b><span class="sub">Timers 0/1/2, ADC, USART, TWI, SPI, I/O Ports</span></div></div><div class="d-arrow-v">↕</div><div class="d-row"><div class="d-box"><b>Sensors & Inputs</b><span class="sub">Switches, LM35, opto, RTC</span></div><div class="d-box"><b>Actuators & Displays</b><span class="sub">Motors, relay, LCD, SSD, DAC</span></div><div class="d-box"><b>Power & Clock</b><span class="sub">5 V regulated, 16 MHz crystal, WDT</span></div></div></div></div>
+<div class="keypoints"><h4>⭐ Exam Key Points</h4><ul><li>Three layers: hardware, firmware/drivers/ISRs, application.</li><li>Three buses: address, data, control; ATmega16 uses Harvard separate program/data spaces.</li><li>SRAM map starts at 0x0100 and ends at 0x04FF (1 KB); SFRs at 0x0020–0x005F.</li><li>Polling vs interrupt-driven I/O; volatile for ISR-shared variables.</li></ul></div></div>
+<div id="briefBox" class="brief-box" style="display:none"><h4>⚡ Brief Summary</h4><p><b>Architecture layers:</b> Hardware (ATmega16 CPU, 16 KB Flash, 1 KB SRAM, 512 B EEPROM, 32 I/O pins, buses, clock, 5 V power) → Firmware/Drivers/ISRs → Application logic. Data memory map: registers 0x0000–0x001F, I/O SFRs 0x0020–0x005F, extended I/O 0x0060–0x00FF, SRAM 0x0100–0x04FF. Event handling by polling or interrupts; communication by USART, TWI (I2C) and SPI; supervision by reset, brown-out and WDT.</p></div>
+<h3 class="sec">✅ Self-Check MCQs</h3>
+<div class="mcq" data-correct="2"><p>In the ATmega16 data memory map, internal SRAM begins at address:</p><span class="opt" data-val="0">A. 0x0000</span><span class="opt" data-val="1">B. 0x0020</span><span class="opt" data-val="2">C. 0x0100</span><span class="opt" data-val="3">D. 0x8000</span><div class="mcq-feedback"></div><div style="font-size:12px;color:var(--muted)">Registers occupy 0x0000–0x001F, I/O space 0x0020–0x00FF, SRAM 0x0100–0x04FF.</div></div>
+<div class="mcq" data-correct="1"><p>Which software structure handles asynchronous events most efficiently?</p><span class="opt" data-val="0">A. Busy-wait polling</span><span class="opt" data-val="1">B. Interrupt service routines</span><span class="opt" data-val="2">C. Sequential file processing</span><span class="opt" data-val="3">D. Dynamic memory allocation</span><div class="mcq-feedback"></div><div style="font-size:12px;color:var(--muted)">Interrupts eliminate wasted CPU cycles in polling loops.</div></div>
+<div class="mcq" data-correct="0"><p>The three system buses are:</p><span class="opt" data-val="0">A. Data, address, control</span><span class="opt" data-val="1">B. SPI, I2C, USART</span><span class="opt" data-val="2">C. Input, output, power</span><span class="opt" data-val="3">D. Flash, SRAM, EEPROM</span><div class="mcq-feedback"></div><div style="font-size:12px;color:var(--muted)">Address selects, data transfers, control coordinates operations.</div></div>
+<label class="check-done"><input type="checkbox" id="markDone"> <span><b>Mark this topic as completed</b> — your progress is saved in this browser.</span></label>
+<div class="nav-prev-next"><a class="nav-card" href="u1-04.html"><small>← Previous</small><b>1.4 Applications of Embedded Systems</b></a><a class="nav-card" href="u1-06.html" style="text-align:right"><small>Next →</small><b>1.6 Classification of Embedded Systems</b></a></div>
+    </div>
+    <div class="footer">
+      <b>Embedded System Design — Detailed Notes (ATmega16)</b> • For students of NEP 2.0 New Arts, Commerce and Science College, Ahmednagar (Autonomous) only • B.Sc. Electronic Science Sem VI (DSC-18 BSES363T)<br>
+      <a href="index.html">← Back to Home / Index</a> • Made for classroom learning • Images: educational use
+    </div>
+  </main>
+</div>
+<button id="toTop" title="Back to top">↑</button>
+<script>// Interactive Notes - Embedded System Design
+document.addEventListener('DOMContentLoaded', function(){
+  // Dark mode
+  var themeBtn = document.getElementById('themeBtn');
+  var saved = localStorage.getItem('esd-theme');
+  if(saved==='dark'){ document.documentElement.setAttribute('data-theme','dark'); if(themeBtn) themeBtn.textContent='☀️'; }
+  if(themeBtn){ themeBtn.addEventListener('click', function(){
+    var cur = document.documentElement.getAttribute('data-theme');
+    if(cur==='dark'){ document.documentElement.removeAttribute('data-theme'); localStorage.setItem('esd-theme','light'); themeBtn.textContent='🌙'; }
+    else{ document.documentElement.setAttribute('data-theme','dark'); localStorage.setItem('esd-theme','dark'); themeBtn.textContent='☀️'; }
+  });}
+  // Sidebar toggle
+  var ham = document.getElementById('hamburger');
+  var side = document.getElementById('sidebar');
+  if(ham && side){ ham.addEventListener('click', function(){ side.classList.toggle('open'); }); }
+  // Search filter
+  var search = document.getElementById('searchBox');
+  if(search){ search.addEventListener('input', function(){
+    var q = search.value.toLowerCase();
+    document.querySelectorAll('.side-link').forEach(function(el){
+      el.style.display = el.textContent.toLowerCase().includes(q) ? 'flex' : 'none';
+    });
+    document.querySelectorAll('.unit-group').forEach(function(g){
+      var any = false;
+      g.querySelectorAll('.side-link').forEach(function(el){ if(el.style.display!=='none') any=true; });
+      g.style.display = any ? 'block' : 'none';
+    });
+  });}
+  // Tabs Brief / Detailed
+  var briefBtn = document.getElementById('briefBtn');
+  var detailBtn = document.getElementById('detailBtn');
+  var briefBox = document.getElementById('briefBox');
+  var detailBox = document.getElementById('detailBox');
+  function showBrief(){ if(briefBox) briefBox.style.display='block'; if(detailBox) detailBox.style.display='none'; if(briefBtn) briefBtn.classList.add('active'); if(detailBtn) detailBtn.classList.remove('active'); }
+  function showDetail(){ if(briefBox) briefBox.style.display='none'; if(detailBox) detailBox.style.display='block'; if(detailBtn) detailBtn.classList.add('active'); if(briefBtn) briefBtn.classList.remove('active'); }
+  if(briefBtn) briefBtn.addEventListener('click', showBrief);
+  if(detailBtn) detailBtn.addEventListener('click', showDetail);
+  // Copy code
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var wrap = btn.closest('.code-wrap');
+      var code = wrap ? wrap.querySelector('code') : null;
+      if(code){ navigator.clipboard.writeText(code.innerText).then(function(){ btn.textContent='Copied ✓'; setTimeout(function(){btn.textContent='Copy';},1500); }); }
+    });
+  });
+  // MCQ
+  document.querySelectorAll('.mcq').forEach(function(mcq){
+    var correct = mcq.getAttribute('data-correct');
+    var fb = mcq.querySelector('.mcq-feedback');
+    mcq.querySelectorAll('.opt').forEach(function(opt){
+      opt.addEventListener('click', function(){
+        mcq.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('correct','wrong'); });
+        if(opt.getAttribute('data-val')===correct){ opt.classList.add('correct'); if(fb){ fb.textContent='✓ Correct! Well done.'; fb.style.color='#16a34a'; } }
+        else{ opt.classList.add('wrong'); if(fb){ fb.textContent='✗ Not correct. Try again — see Detailed Notes above.'; fb.style.color='#dc2626'; } }
+      });
+    });
+  });
+  // Mark complete + progress
+  var doneKey = 'esd-done-';
+  var pageId = document.body.getAttribute('data-page');
+  var check = document.getElementById('markDone');
+  function refreshDone(){
+    var total = document.querySelectorAll('.side-link').length;
+    var done = 0;
+    document.querySelectorAll('.side-link').forEach(function(el){
+      var id = el.getAttribute('data-id');
+      if(id && localStorage.getItem(doneKey+id)==='1'){ el.classList.add('done'); done++; }
+    });
+    var fill = document.getElementById('progressFill');
+    var txt = document.getElementById('progressText');
+    if(fill && total>0){ var pct = Math.round(done/total*100); fill.style.width = pct+'%'; if(txt) txt.textContent = done+' / '+total+' topics completed ('+pct+'%)'; }
+    if(check && pageId){ check.checked = localStorage.getItem(doneKey+pageId)==='1'; }
+  }
+  if(check && pageId){ check.addEventListener('change', function(){ localStorage.setItem(doneKey+pageId, check.checked?'1':'0'); refreshDone(); }); }
+  refreshDone();
+  // Back to top
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){ if(toTop){ toTop.style.display = window.scrollY>400 ? 'block':'none'; } });
+  if(toTop){ toTop.addEventListener('click', function(){ window.scrollTo({top:0,behavior:'smooth'}); }); }
+  // Print
+  var printBtn = document.getElementById('printBtn');
+  if(printBtn){ printBtn.addEventListener('click', function(){ window.print(); }); }
+});
+</script>
+</body>
+</html>

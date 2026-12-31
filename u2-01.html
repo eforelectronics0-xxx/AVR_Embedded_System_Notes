@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2.1 Overview of AVR Family, Features, Classification | Embedded System Design — B.Sc. Electronic Science Sem VI</title>
+<meta name="description" content="Detailed notes for Embedded System Design (DSC-18 BSES363T) — NEP 2.0 New Arts, Commerce and Science College, Ahmednagar (Autonomous)">
+<style>/* Embedded System Design - Interactive Notes Theme */
+:root{
+  --navy:#0f2a44; --navy2:#14365e; --saffron:#f59e0b; --saffron2:#ff9933;
+  --teal:#0d9488; --bg:#f4f6fb; --card:#ffffff; --text:#1e293b; --muted:#64748b;
+  --border:#e2e8f0; --code-bg:#0f172a; --code-text:#e2e8f0;
+  --green:#16a34a; --red:#dc2626; --blue:#2563eb;
+  --radius:14px; --shadow:0 4px 24px rgba(15,42,68,.08);
+}
+[data-theme="dark"]{
+  --bg:#0b1220; --card:#111c30; --text:#e2e8f0; --muted:#94a3b8;
+  --border:#1e3a5f; --code-bg:#020617; --shadow:0 4px 24px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+/* Top header */
+.topbar{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:14px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.2)}
+.topbar .logo{width:48px;height:48px;background:var(--saffron);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.topbar h1{font-size:15px;margin:0;line-height:1.3}
+.topbar p{margin:2px 0 0;font-size:12px;opacity:.85}
+.topbar .spacer{flex:1}
+.icon-btn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:10px;padding:8px 12px;cursor:pointer;font-size:16px}
+.icon-btn:hover{background:rgba(255,255,255,.25)}
+.hamburger{display:none}
+/* Layout */
+.layout{display:flex;max-width:1400px;margin:0 auto;min-height:calc(100vh - 76px)}
+.sidebar{width:300px;flex-shrink:0;background:var(--card);border-right:1px solid var(--border);padding:16px;position:sticky;top:76px;height:calc(100vh - 76px);overflow-y:auto}
+.sidebar h3{margin:8px 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.search-box{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);margin-bottom:12px}
+.unit-group{margin-bottom:14px}
+.unit-title{background:var(--navy);color:#fff;padding:9px 12px;border-radius:10px;font-weight:700;font-size:13px;display:flex;justify-content:space-between;align-items:center}
+.unit-title span{background:var(--saffron);color:#111;font-size:11px;padding:2px 8px;border-radius:20px}
+.side-link{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border-radius:10px;color:var(--text);font-size:13.5px;border:1px solid transparent}
+.side-link:hover{background:var(--bg);text-decoration:none}
+.side-link.active{background:#fff7ed;border-color:#fed7aa;color:#9a3412;font-weight:700}
+[data-theme="dark"] .side-link.active{background:#1e293b;color:#fdba74;border-color:#334155}
+.side-link .num{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:1px 7px;font-size:11px;flex-shrink:0;margin-top:1px}
+.side-link.done .num{background:var(--green);color:#fff;border-color:var(--green)}
+.progress-wrap{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:14px}
+.progress-bar{height:10px;background:var(--border);border-radius:20px;overflow:hidden;margin-top:8px}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--green));width:0%;transition:width .4s}
+.main{flex:1;padding:22px 26px;min-width:0}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin-bottom:18px}
+.breadcrumb{font-size:12.5px;color:var(--muted);margin-bottom:10px}
+.breadcrumb a{color:var(--teal);font-weight:600}
+h2.page-title{margin:0 0 6px;font-size:26px;color:var(--navy)}
+[data-theme="dark"] h2.page-title{color:#fff}
+.subtitle{color:var(--muted);margin:0 0 14px}
+.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.meta-box{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:12px;text-align:center}
+.meta-box b{display:block;font-size:18px;color:var(--navy)}
+[data-theme="dark"] .meta-box b{color:#fff}
+.meta-box span{font-size:12px;color:var(--muted)}
+/* Tabs */
+.tabs{display:flex;gap:8px;margin:16px 0;flex-wrap:wrap}
+.tab-btn{padding:10px 18px;border-radius:30px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;font-weight:700}
+.tab-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.brief-box{background:#fffbeb;border:1px solid #fde68a;border-left:6px solid var(--saffron);border-radius:12px;padding:16px}
+[data-theme="dark"] .brief-box{background:#1c1917;border-color:#78350f}
+.brief-box h4{margin:0 0 8px;color:#92400e}
+[data-theme="dark"] .brief-box h4{color:#fbbf24}
+h3.sec{color:var(--navy);border-bottom:3px solid var(--saffron);padding-bottom:6px;margin:22px 0 12px}
+[data-theme="dark"] h3.sec{color:#fff}
+h4.sub{color:var(--teal);margin:16px 0 8px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th{background:var(--navy);color:#fff;padding:10px;text-align:left}
+td{padding:9px 10px;border:1px solid var(--border)}
+tr:nth-child(even) td{background:var(--bg)}
+/* Code */
+.code-wrap{position:relative;margin:12px 0}
+.code-head{display:flex;justify-content:space-between;align-items:center;background:#1e293b;color:#fff;padding:8px 12px;border-radius:10px 10px 0 0;font-size:12px}
+.copy-btn{background:var(--saffron);border:none;color:#111;padding:5px 12px;border-radius:8px;cursor:pointer;font-weight:700;font-size:12px}
+pre{background:var(--code-bg);color:var(--code-text);padding:16px;border-radius:0 0 10px 10px;overflow-x:auto;font-size:13px;line-height:1.6;margin:0}
+code{font-family:Consolas,'Courier New',monospace}
+.inline-code{background:var(--bg);border:1px solid var(--border);padding:2px 7px;border-radius:6px;font-size:13px}
+/* Diagrams - CSS block diagrams */
+.diagram{background:linear-gradient(180deg,#f8fafc,#eff6ff);border:2px dashed #93c5fd;border-radius:16px;padding:20px;margin:16px 0;text-align:center}
+[data-theme="dark"] .diagram{background:#0f172a;border-color:#334155}
+.diagram-title{font-weight:800;color:var(--navy);margin-bottom:14px}
+[data-theme="dark"] .diagram-title{color:#fff}
+.d-row{display:flex;gap:12px;justify-content:center;align-items:stretch;flex-wrap:wrap}
+.d-col{display:flex;flex-direction:column;gap:12px;align-items:center}
+.d-box{background:#fff;border:2px solid var(--navy);border-radius:12px;padding:12px 14px;min-width:130px;flex:1;max-width:220px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+[data-theme="dark"] .d-box{background:#1e293b;color:#fff}
+.d-box b{display:block;font-size:14px}
+.d-box span{font-size:12px;color:var(--muted)}
+.d-box.cpu{background:var(--navy);color:#fff;border-color:var(--navy)}
+.d-box.cpu span{color:#bfdbfe}
+.d-box.mem{background:#fef3c7;border-color:#d97706}
+.d-box.io{background:#dcfce7;border-color:#16a34a}
+.d-box.peri{background:#e0e7ff;border-color:#4f46e5}
+.d-arrow{font-size:22px;color:var(--navy);align-self:center;font-weight:900}
+.d-arrow-v{font-size:20px;color:var(--navy);line-height:1}
+.d-note{font-size:12px;color:var(--muted);margin-top:10px}
+.bus-line{height:4px;background:var(--navy);border-radius:4px;margin:10px 0;position:relative}
+.bus-line::after{content:'BUS';position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:var(--saffron);color:#111;font-size:10px;font-weight:800;padding:1px 8px;border-radius:10px}
+.pin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:10px}
+.pin{background:#fff;border:1px solid var(--border);border-radius:10px;padding:8px;font-size:12px}
+[data-theme="dark"] .pin{background:#1e293b}
+.pin b{color:var(--navy)}
+[data-theme="dark"] .pin b{color:#fbbf24}
+img.responsive{max-width:100%;height:auto;max-height:420px;object-fit:contain;border-radius:12px;border:1px solid var(--border);display:block;margin:12px auto}
+.img-caption{text-align:center;font-size:12.5px;color:var(--muted);margin-top:-6px}
+.img-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.img-card{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:10px;margin:18px 0}
+.img-card img{width:100%;height:auto;max-height:380px;object-fit:contain;border-radius:8px;display:block;margin:0 auto}
+.img-card p{font-size:12.5px;margin:8px 0 0;text-align:center;color:var(--muted)}
+/* MCQ */
+.mcq{border:1px solid var(--border);border-radius:12px;padding:14px;margin:12px 0;background:var(--bg)}
+.mcq p{margin:0 0 10px;font-weight:700}
+.opt{display:block;padding:8px 12px;border:1px solid var(--border);border-radius:10px;margin:6px 0;cursor:pointer;background:var(--card)}
+.opt:hover{border-color:var(--teal)}
+.opt.correct{background:#dcfce7;border-color:var(--green);color:#14532d}
+.opt.wrong{background:#fee2e2;border-color:var(--red);color:#7f1d1d}
+.mcq-feedback{font-size:13px;margin-top:8px;font-weight:700}
+.keypoints{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:16px}
+[data-theme="dark"] .keypoints{background:#052e16;border-color:#065f46}
+.assignment{background:#fdf2f8;border:1px solid #fbcfe8;border-radius:12px;padding:18px}
+[data-theme="dark"] .assignment{background:#1e1b2e;border-color:#4c1d95}
+.assignment h3{margin-top:0;color:#9d174d}
+[data-theme="dark"] .assignment h3{color:#f9a8d4}
+.assignment ol li{margin:8px 0}
+.btn{display:inline-block;padding:10px 18px;border-radius:10px;font-weight:700;cursor:pointer;border:none;font-size:14px}
+.btn-primary{background:var(--navy);color:#fff}
+.btn-saffron{background:var(--saffron);color:#111}
+.btn-outline{background:transparent;border:2px solid var(--navy);color:var(--navy)}
+[data-theme="dark"] .btn-outline{border-color:#fff;color:#fff}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.nav-prev-next{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.nav-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px}
+.nav-card:hover{border-color:var(--saffron);text-decoration:none}
+.nav-card small{color:var(--muted);display:block}
+.nav-card b{color:var(--navy)}
+[data-theme="dark"] .nav-card b{color:#fff}
+.footer{background:var(--navy);color:#fff;text-align:center;padding:22px;margin-top:30px;font-size:13px}
+.footer a{color:#fbbf24}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.toc-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+.toc-card h4{margin:0 0 8px;color:var(--navy)}
+[data-theme="dark"] .toc-card h4{color:#fff}
+.toc-card ul{margin:8px 0;padding-left:18px;font-size:13.5px}
+.toc-card li{margin:4px 0}
+.badge{display:inline-block;background:var(--saffron);color:#111;font-size:11px;font-weight:800;padding:3px 10px;border-radius:20px}
+.badge-teal{background:var(--teal);color:#fff}
+.badge-navy{background:var(--navy);color:#fff}
+#toTop{position:fixed;right:18px;bottom:18px;width:48px;height:48px;border-radius:50%;background:var(--saffron);border:none;font-size:20px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);display:none;z-index:99}
+.check-done{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-top:12px;cursor:pointer;font-size:14px}
+@media(max-width:900px){
+  .sidebar{position:fixed;left:0;top:0;height:100vh;z-index:200;transform:translateX(-100%);transition:transform .3s;box-shadow:4px 0 20px rgba(0,0,0,.2)}
+  .sidebar.open{transform:translateX(0)}
+  .hamburger{display:block}
+  .main{padding:16px}
+  .nav-prev-next{grid-template-columns:1fr}
+  .topbar h1{font-size:13px}
+}
+@media print{
+  .sidebar,.topbar .icon-btn,.tabs,.btn-row,#toTop{display:none!important}
+  .main{padding:0}
+  .card{box-shadow:none;border:none}
+}
+</style>
+</head>
+<body data-page="2-01">
+<header class="topbar">
+  <button class="icon-btn hamburger" id="hamburger" aria-label="Menu">☰</button>
+  <div class="logo">🔌</div>
+  <div>
+    <h1>Ahmednagar Jilha Maratha Vidya Prasarak Samaj's NEP 2.0 New Arts, Commerce and Science College, Ahmednagar (Autonomous)</h1>
+    <p>B.Sc. Electronic Science III (Major) • Embedded System Design • DSC-18 (BSES363T) • Semester VI • NEP 2.0 • ATmega16</p>
+  </div>
+  <div class="spacer"></div>
+  <button class="icon-btn" id="themeBtn" title="Dark / Light mode">🌙</button>
+  <button class="icon-btn" id="printBtn" title="Print notes">🖨️</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="progress-wrap"><b style="font-size:13px">📚 Your Progress</b><div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div><div id="progressText" style="font-size:12px;color:var(--muted);margin-top:6px">0 topics completed</div></div>
+<input class="search-box" id="searchBox" type="text" placeholder="🔍 Search topics...">
+<h3>📖 All Topics (45 Pages)</h3>
+<div class="unit-group">
+<a href="unit1.html" class="unit-title" style="text-decoration:none">Unit I — Introduction to Embedded System & Microcontroller <span>Open →</span></a>
+<a href="u1-01.html" class="side-link" data-id="1-01"><span class="num">1.1</span><span>Introduction to Embedded System</span></a>
+<a href="u1-02.html" class="side-link" data-id="1-02"><span class="num">1.2</span><span>Characteristics of Embedded Systems</span></a>
+<a href="u1-03.html" class="side-link" data-id="1-03"><span class="num">1.3</span><span>Elements of Embedded Systems</span></a>
+<a href="u1-04.html" class="side-link" data-id="1-04"><span class="num">1.4</span><span>Applications of Embedded Systems</span></a>
+<a href="u1-05.html" class="side-link" data-id="1-05"><span class="num">1.5</span><span>Embedded System Architecture</span></a>
+<a href="u1-06.html" class="side-link" data-id="1-06"><span class="num">1.6</span><span>Classification of Embedded Systems</span></a>
+<a href="u1-07.html" class="side-link" data-id="1-07"><span class="num">1.7</span><span>Challenges and Design Issues</span></a>
+<a href="u1-08.html" class="side-link" data-id="1-08"><span class="num">1.8</span><span>Microcontroller: Introduction, Classification, Applications & MCU vs MPU</span></a>
+<a href="u1-09.html" class="side-link" data-id="1-09"><span class="num">1.9</span><span>Embedded Processors, CISC vs RISC, Von Neumann vs Harvard</span></a>
+</div>
+<div class="unit-group">
+<a href="unit2.html" class="unit-title" style="text-decoration:none">Unit II — Architecture of AVR Microcontroller (ATmega16) <span>Open →</span></a>
+<a href="u2-01.html" class="side-link active" data-id="2-01"><span class="num">2.1</span><span>Overview of AVR Family, Features, Classification</span></a>
+<a href="u2-02.html" class="side-link" data-id="2-02"><span class="num">2.2</span><span>AVR (ATmega16) Architecture</span></a>
+<a href="u2-03.html" class="side-link" data-id="2-03"><span class="num">2.3</span><span>General Purpose Registers in AVR</span></a>
+<a href="u2-04.html" class="side-link" data-id="2-04"><span class="num">2.4</span><span>Status Register (SREG)</span></a>
+<a href="u2-05.html" class="side-link" data-id="2-05"><span class="num">2.5</span><span>Program Counter</span></a>
+<a href="u2-06.html" class="side-link" data-id="2-06"><span class="num">2.6</span><span>Data Memory, Program ROM, EEPROM, Flash ROM</span></a>
+<a href="u2-07.html" class="side-link" data-id="2-07"><span class="num">2.7</span><span>ALU and I/O Ports</span></a>
+<a href="u2-08.html" class="side-link" data-id="2-08"><span class="num">2.8</span><span>Peripherals in AVR (ATmega16)</span></a>
+<a href="u2-09.html" class="side-link" data-id="2-09"><span class="num">2.9</span><span>Timer: Introduction, Timer vs Counter, SFRs, Delay Calculation</span></a>
+<a href="u2-10.html" class="side-link" data-id="2-10"><span class="num">2.10</span><span>Basics of Serial Communication</span></a>
+<a href="u2-11.html" class="side-link" data-id="2-11"><span class="num">2.11</span><span>USART Operation and SFRs</span></a>
+<a href="u2-12.html" class="side-link" data-id="2-12"><span class="num">2.12</span><span>I2C and SPI: Specifications, Bus Signals, Master-Slave, SFRs</span></a>
+</div>
+<div class="unit-group">
+<a href="unit3.html" class="unit-title" style="text-decoration:none">Unit III — AVR Programming in C (ATmega16) <span>Open →</span></a>
+<a href="u3-01.html" class="side-link" data-id="3-01"><span class="num">3.1</span><span>Basic Structure of AVR C Program</span></a>
+<a href="u3-02.html" class="side-link" data-id="3-02"><span class="num">3.2</span><span>Concept of IDE</span></a>
+<a href="u3-03.html" class="side-link" data-id="3-03"><span class="num">3.3</span><span>Data Types, Operators, Library Files</span></a>
+<a href="u3-04.html" class="side-link" data-id="3-04"><span class="num">3.4</span><span>Delay Functions and Bitwise Operation Syntax</span></a>
+<a href="u3-05.html" class="side-link" data-id="3-05"><span class="num">3.5</span><span>Simple C Programs: Data Transfer, Arithmetic, Decision, Conversion</span></a>
+<a href="u3-06.html" class="side-link" data-id="3-06"><span class="num">3.6</span><span>Programming Timers 0, 1 and 2</span></a>
+<a href="u3-07.html" class="side-link" data-id="3-07"><span class="num">3.7</span><span>Serial Port Programming (USART)</span></a>
+<a href="u3-08.html" class="side-link" data-id="3-08"><span class="num">3.8</span><span>Programming I2C</span></a>
+<a href="u3-09.html" class="side-link" data-id="3-09"><span class="num">3.9</span><span>Programming SPI</span></a>
+</div>
+<div class="unit-group">
+<a href="unit4.html" class="unit-title" style="text-decoration:none">Unit IV — Interfacing & Applications (ATmega16) <span>Open →</span></a>
+<a href="u4-01.html" class="side-link" data-id="4-01"><span class="num">4.1</span><span>LED Interfacing</span></a>
+<a href="u4-02.html" class="side-link" data-id="4-02"><span class="num">4.2</span><span>Push Button Interfacing</span></a>
+<a href="u4-03.html" class="side-link" data-id="4-03"><span class="num">4.3</span><span>Buzzer Interfacing</span></a>
+<a href="u4-04.html" class="side-link" data-id="4-04"><span class="num">4.4</span><span>Seven Segment Display Interfacing</span></a>
+<a href="u4-05.html" class="side-link" data-id="4-05"><span class="num">4.5</span><span>Thumbwheel Switch Interfacing</span></a>
+<a href="u4-06.html" class="side-link" data-id="4-06"><span class="num">4.6</span><span>DC Motor Interfacing</span></a>
+<a href="u4-07.html" class="side-link" data-id="4-07"><span class="num">4.7</span><span>Stepper Motor Interfacing</span></a>
+<a href="u4-08.html" class="side-link" data-id="4-08"><span class="num">4.8</span><span>Relay Interfacing</span></a>
+<a href="u4-09.html" class="side-link" data-id="4-09"><span class="num">4.9</span><span>16×2 LCD Interfacing</span></a>
+<a href="u4-10.html" class="side-link" data-id="4-10"><span class="num">4.10</span><span>DAC Interfacing (Waveform Generation)</span></a>
+<a href="u4-11.html" class="side-link" data-id="4-11"><span class="num">4.11</span><span>Case Study: Traffic Light Controller</span></a>
+<a href="u4-12.html" class="side-link" data-id="4-12"><span class="num">4.12</span><span>Case Study: Single Digit Event Counter (Opto + SSD)</span></a>
+<a href="u4-13.html" class="side-link" data-id="4-13"><span class="num">4.13</span><span>Case Study: Real Time Clock (DS1307)</span></a>
+<a href="u4-14.html" class="side-link" data-id="4-14"><span class="num">4.14</span><span>Case Study: Temperature Monitoring (LM35)</span></a>
+<a href="u4-15.html" class="side-link" data-id="4-15"><span class="num">4.15</span><span>Case Study: Smartphone Controlled (HC-05 Bluetooth)</span></a>
+</div>
+<div style="margin-top:14px;padding:12px;background:var(--bg);border-radius:12px;font-size:12.5px"><b>📚 Books</b><ul style="margin:8px 0;padding-left:18px"><li>Mazidi et al. (PHI)</li><li>Raj Kamal (Pearson)</li><li>K. V. Shibu (TMH)</li><li>Gadre (McGraw Hill)</li><li>Vahid & Givargis</li></ul></div></aside>
+  <main class="main">
+    <div class="breadcrumb"><a href="index.html">Home</a> › <a href="unit2.html">Unit 2</a> › Topic 2.1</div>
+    <div class="card">
+      <h2 class="page-title">2.1 Overview of AVR Family, Features, Classification</h2>
+      <p class="subtitle">Unit II — Architecture of AVR Microcontroller (ATmega16)</p>
+      <div class="meta-grid"><div class="meta-box"><b>DSC-18</b><span>BSES363T • 2 Credits</span></div><div class="meta-box"><b>ATmega16</b><span>40-pin AVR MCU</span></div><div class="meta-box"><b>2.1</b><span>Topic Number</span></div><div class="meta-box"><b>Sem VI</b><span>CIE 30 / ESE 50</span></div></div>
+<div class="tabs"><button class="tab-btn active" id="detailBtn">📖 Detailed Notes (Full Text)</button><button class="tab-btn" id="briefBtn">⚡ Brief Summary</button></div>
+<div id="detailBox"><p>The <b>AVR</b> family of microcontrollers was originally developed by Atmel Corporation in the 1990s and is now part of Microchip Technology. The name AVR is generally associated with the 'Advanced Virtual RISC' architecture designed by two Norwegian students, Alf-Egil Bogen and Vegard Wollan, and the acronym is often expanded informally as 'Atmel VEGARD RISC'. AVR was one of the first microcontroller families to use on-chip Flash program memory instead of mask ROM or one-time programmable EPROM, which allowed developers to reprogram the chip in the circuit with a cheap serial programmer. This innovation, combined with a clean 8-bit RISC instruction set, single-cycle execution and a rich set of on-chip peripherals, made AVR extremely popular in education, hobby robotics and industrial control. In this syllabus we study the <b>ATmega16</b> as the representative AVR device; all hardware descriptions, registers and programs refer to ATmega16 only.</p>
+<p>The AVR family is conventionally divided into three major <b>groups or sub-families</b> based on memory size, pin count and peripheral richness. The <b>tinyAVR</b> (ATtiny series, e.g. ATtiny13, ATtiny45, ATtiny85) devices are small, low-pin-count (8–20 pins), low-power chips with 1–8 KB Flash, intended for very compact applications such as LED drivers, small sensor nodes and simple glue logic. The <b>megaAVR</b> (ATmega series, e.g. ATmega8, ATmega16 and higher megaAVR devices) are mid-range devices with 4–256 KB Flash, 32–100 pins, more SRAM and a full set of peripherals (timers, ADC, USART, I2C, SPI, PWM); <b>ATmega16 belongs to this megaAVR group</b>. The <b>XMEGA / AVR DA/DB/EA</b> family represents newer, higher-performance 8-bit AVR devices with up to 128–512 KB Flash, USB, event system, configurable custom logic and improved analogue peripherals. Historically there was also an <b>AT90S</b> series (AT90S8515) that preceded the mega series.</p>
+<p>AVR devices may also be classified by <b>architecture width and core</b>: the classic 8-bit AVR core (ATtiny, ATmega, AT90, XMEGA) with 8-bit data registers and 16-bit instructions, and the newer 32-bit <b>AVR32</b> core used in some high-performance applications. In this course, 'AVR' means the 8-bit megaAVR ATmega16. Classification by <b>package</b> includes PDIP-40 (through-hole, easy to prototype on a breadboard or development board), TQFP-44 (surface mount, compact), MLF/QFN-44, and for other family members SOIC, SSOP and QFP packages. Classification by <b>supply voltage/speed</b> gives the standard ATmega16 (4.5–5.5 V, 0–16 MHz) and the low-voltage ATmega16L (2.7–5.5 V, 0–8 MHz); students must check the exact suffix when selecting a chip.</p>
+<figure class="img-card"><img class="responsive" src="images/atmega-block.jpg" alt="Overview of AVR Family, Features, Classification"><figcaption class="img-caption">ATmega16 AVR microcontroller overview</figcaption></figure>
+<p>The <b>key features of ATmega16</b>, which should be memorised for examinations, are: <b>8-bit AVR RISC CPU</b> with 131 instructions (most executing in a single clock cycle) and throughput up to <b>16 MIPS at 16 MHz</b>; <b>16 KB of in-system programmable Flash</b> program memory with 10,000 write/erase cycles and optional bootloader space; <b>1 KB of SRAM</b> data memory; <b>512 bytes of EEPROM</b> (100,000 write cycles) for non-volatile data; <b>32 general-purpose I/O pins</b> organised as four 8-bit ports (PA, PB, PC, PD), all with programmable internal pull-ups and high sink/source capability; <b>32 general-purpose working registers</b> R0–R31; <b>three timers/counters</b> — two 8-bit (Timer0, Timer2) and one 16-bit (Timer1), each with compare mode and PWM generation (Timer1 with input capture); an <b>8-channel, 10-bit successive-approximation ADC</b> on PORTA with programmable reference and optional free-running mode; <b>full-duplex USART</b> with programmable baud rate; <b>2-wire serial interface (TWI / I2C)</b> with master/slave support; <b>SPI serial interface</b> with master/slave and hardware SS; an <b>analog comparator</b> with可编程 reference; <b>watchdog timer</b> with separate on-chip oscillator; <b>power-on reset and programmable brown-out detection</b>; <b>external and internal interrupt sources</b> (INT0, INT1, INT2 plus timer/peripheral interrupts, 21 interrupt vectors total); <b>five sleep modes</b> (Idle, ADC Noise Reduction, Power-down, Power-save, Standby); and <b>In-System Programming (ISP)</b> through the SPI pins and JTAG interface for debugging.</p>
+<figure class="img-card"><img class="responsive" src="images/atmega-architecture.jpg" alt="Overview of AVR Family, Features, Classification"><figcaption class="img-caption">Internal architecture of the ATmega16 AVR microcontroller</figcaption></figure>
+<p>These features explain why the ATmega16 is an excellent teaching and prototyping microcontroller. It has enough Flash for fairly large C programs, enough I/O pins to connect an LCD, a seven-segment display, a keypad/thumbwheel, sensors, motors and a Bluetooth module simultaneously, and hardware support for almost every communication protocol in the syllabus. The 40-pin DIP version plugs directly into a breadboard or a standard development board, and the AVR-GCC toolchain + USBasp programmer are free or inexpensive. Unlike more modern chips that require complex configuration libraries, every ATmega16 peripheral is controlled by a small set of clearly documented 8-bit registers, so students can see exactly how software controls hardware.</p>
+<p>The <b>pinout of the 40-pin ATmega16 (PDIP)</b> is organised as follows: pin 1 is <b>PB5/MOSI</b>, pin 2 is <b>PB6/MISO</b>, pin 3 is <b>PB7/SCK</b>, pin 4 is <b>PB0/OC0</b>, pin 5 is <b>PB1/INT1</b>, pin 6 is <b>PB2/INT2</b>, pin 7 is <b>PB3/AIN0</b> and pin 8 is <b>PB4/AIN1</b> — together these eight pins form PORTB. Pins 9 and 10 are <b>RESET</b> (active low) and <b>VCC</b>; pins 11 and 12 are <b>GND</b> and <b>XTAL2</b>; pin 13 is <b>XTAL1</b> — the two crystal pins, with a 16 MHz crystal and 22 pF load capacitors being the usual choice. Pins 14–21 are <b>PD0–PD7</b> (PD0 = RXD, PD1 = TXD, PD2 = INT0, PD3 = INT1/OC2, PD4 = OC1B, PD5 = OC1A, PD6 = ICP1, PD7 = OC2) forming PORTD; pins 22–29 are <b>PA0–PA7</b> (ADC0–ADC7) forming PORTA; pin 30 is <b>AVCC</b> (analogue supply for PORTA/ADC), pin 31 is <b>GND</b>, pin 32 is <b>AREF</b> (analogue reference); pins 33–40 are <b>PC0–PC7</b> (PC0 = SCL, PC1 = SDA, PC2–PC5 = TCK/TMS/TDO/TDI JTAG, PC6 = TOSC1, PC7 = TOSC2) forming PORTC. Note that PORTB, PORTC and PORTD also carry the ISP (PB4–PB7), JTAG (PC2–PC5) and USART (PD0–PD1) alternate functions; when using these peripherals, the corresponding port pins are dedicated to that function. Always connect AVCC to VCC even if the ADC is not used, and decouple AVCC with a 0.1 µF capacitor.</p>
+<p>Application-wise, tinyAVR devices are used in tiny cost-sensitive products (LED blinkers, micro sensor nodes), megaAVR devices like ATmega16 are used in academic lab trainers, appliance controllers, data loggers, motor control and IoT prototypes, while XMEGA/AVR32 target more demanding industrial and audio/control equipment. Understanding the family classification and ATmega16's exact feature set allows the designer to pick the right member for a product and to justify the choice in an exam answer.</p>
+<div class="diagram"><div class="diagram-title">ATmega16 Feature Groups</div><div class="d-row"><div class="d-box"><b>CPU</b><span class="sub">8-bit RISC, 32 regs, 16 MIPS</span></div><div class="d-box"><b>Memory</b><span class="sub">16 KB Flash, 1 KB SRAM, 512 B EEPROM</span></div><div class="d-box"><b>I/O</b><span class="sub">4 × 8-bit ports = 32 pins</span></div></div><div class="d-row" style="margin-top:12px"><div class="d-box"><b>Timers</b><span class="sub">T0, T2 (8-bit), T1 (16-bit) + PWM</span></div><div class="d-box"><b>Analogue</b><span class="sub">10-bit 8-ch ADC + Comparator</span></div><div class="d-box"><b>Serial</b><span class="sub">USART, TWI/I2C, SPI</span></div><div class="d-box"><b>Supervision</b><span class="sub">WDT, BOD, Reset, Sleep</span></div></div></div>
+<div class="keypoints"><h4>⭐ Exam Key Points</h4><ul><li>ATmega16 = megaAVR, 8-bit RISC, Harvard, 40-pin PDIP, 16 MIPS @ 16 MHz.</li><li>16 KB Flash + 1 KB SRAM + 512 B EEPROM; 32 I/O pins; 32 registers.</li><li>3 timers (T0 8-bit, T1 16-bit, T2 8-bit), 8-channel 10-bit ADC, USART, TWI, SPI, WDT, BOD.</li><li>AVCC (pin 30) must be connected to VCC; AREF (pin 32) sets ADC reference.</li><li>Pin alternate functions: PD0/PD1 = RXD/TXD, PC0/PC1 = SCL/SDA, PB4–PB7 = SPI/ISP.</li></ul></div></div>
+<div id="briefBox" class="brief-box" style="display:none"><h4>⚡ Brief Summary</h4><p><b>AVR family:</b> 8-bit RISC MCUs from Atmel/Microchip, pioneers of on-chip Flash ISP. Groups: <b>tinyAVR</b> (ATtiny, 8–20 pins, 1–8 KB Flash), <b>megaAVR</b> (ATmega8/16/32/328P/2560 — <b>ATmega16 is here</b>), <b>XMEGA / AVR DA/DB</b> (larger, modern peripherals), plus 32-bit AVR32. <b>ATmega16 features:</b> 8-bit RISC, 131 instructions, 16 MIPS @ 16 MHz, 16 KB Flash, 1 KB SRAM, 512 B EEPROM, 32 I/O pins, 32 registers, Timer0/2 (8-bit) + Timer1 (16-bit), 8-ch 10-bit ADC, USART, TWI(I2C), SPI, analog comparator, WDT, BOD, 5 sleep modes, 40-pin PDIP, ISP/JTAG. ATmega16 runs at 4.5–5.5 V (ATmega16L: 2.7–5.5 V, 8 MHz).</p></div>
+<h3 class="sec">✅ Self-Check MCQs</h3>
+<div class="mcq" data-correct="1"><p>ATmega16 belongs to which AVR sub-family?</p><span class="opt" data-val="0">A. tinyAVR</span><span class="opt" data-val="1">B. megaAVR</span><span class="opt" data-val="2">C. XMEGA</span><span class="opt" data-val="3">D. AVR32</span><div class="mcq-feedback"></div><div style="font-size:12px;color:var(--muted)">ATmega16 is a mid-range megaAVR device.</div></div>
+<div class="mcq" data-correct="0"><p>How much SRAM and EEPROM does ATmega16 contain?</p><span class="opt" data-val="0">A. 1 KB SRAM, 512 B EEPROM</span><span class="opt" data-val="1">B. 16 KB SRAM, 1 KB EEPROM</span><span class="opt" data-val="2">C. 512 B SRAM, 16 KB EEPROM</span><span class="opt" data-val="3">D. 2 KB SRAM, 2 KB EEPROM</span><div class="mcq-feedback"></div><div style="font-size:12px;color:var(--muted)">16 KB Flash, 1 KB SRAM, 512 bytes EEPROM.</div></div>
+<div class="mcq" data-correct="2"><p>The maximum throughput of ATmega16 at 16 MHz is approximately:</p><span class="opt" data-val="0">A. 1 MIPS</span><span class="opt" data-val="1">B. 4 MIPS</span><span class="opt" data-val="2">C. 16 MIPS</span><span class="opt" data-val="3">D. 100 MIPS</span><div class="mcq-feedback"></div><div style="font-size:12px;color:var(--muted)">Single-cycle RISC execution gives ~16 million instructions per second.</div></div>
+<label class="check-done"><input type="checkbox" id="markDone"> <span><b>Mark this topic as completed</b> — your progress is saved in this browser.</span></label>
+<div class="nav-prev-next"><a class="nav-card" href="u1-09.html"><small>← Previous</small><b>1.9 Embedded Processors, CISC vs RISC, Von Neumann vs Harvard</b></a><a class="nav-card" href="u2-02.html" style="text-align:right"><small>Next →</small><b>2.2 AVR (ATmega16) Architecture</b></a></div>
+    </div>
+    <div class="footer">
+      <b>Embedded System Design — Detailed Notes (ATmega16)</b> • For students of NEP 2.0 New Arts, Commerce and Science College, Ahmednagar (Autonomous) only • B.Sc. Electronic Science Sem VI (DSC-18 BSES363T)<br>
+      <a href="index.html">← Back to Home / Index</a> • Made for classroom learning • Images: educational use
+    </div>
+  </main>
+</div>
+<button id="toTop" title="Back to top">↑</button>
+<script>// Interactive Notes - Embedded System Design
+document.addEventListener('DOMContentLoaded', function(){
+  // Dark mode
+  var themeBtn = document.getElementById('themeBtn');
+  var saved = localStorage.getItem('esd-theme');
+  if(saved==='dark'){ document.documentElement.setAttribute('data-theme','dark'); if(themeBtn) themeBtn.textContent='☀️'; }
+  if(themeBtn){ themeBtn.addEventListener('click', function(){
+    var cur = document.documentElement.getAttribute('data-theme');
+    if(cur==='dark'){ document.documentElement.removeAttribute('data-theme'); localStorage.setItem('esd-theme','light'); themeBtn.textContent='🌙'; }
+    else{ document.documentElement.setAttribute('data-theme','dark'); localStorage.setItem('esd-theme','dark'); themeBtn.textContent='☀️'; }
+  });}
+  // Sidebar toggle
+  var ham = document.getElementById('hamburger');
+  var side = document.getElementById('sidebar');
+  if(ham && side){ ham.addEventListener('click', function(){ side.classList.toggle('open'); }); }
+  // Search filter
+  var search = document.getElementById('searchBox');
+  if(search){ search.addEventListener('input', function(){
+    var q = search.value.toLowerCase();
+    document.querySelectorAll('.side-link').forEach(function(el){
+      el.style.display = el.textContent.toLowerCase().includes(q) ? 'flex' : 'none';
+    });
+    document.querySelectorAll('.unit-group').forEach(function(g){
+      var any = false;
+      g.querySelectorAll('.side-link').forEach(function(el){ if(el.style.display!=='none') any=true; });
+      g.style.display = any ? 'block' : 'none';
+    });
+  });}
+  // Tabs Brief / Detailed
+  var briefBtn = document.getElementById('briefBtn');
+  var detailBtn = document.getElementById('detailBtn');
+  var briefBox = document.getElementById('briefBox');
+  var detailBox = document.getElementById('detailBox');
+  function showBrief(){ if(briefBox) briefBox.style.display='block'; if(detailBox) detailBox.style.display='none'; if(briefBtn) briefBtn.classList.add('active'); if(detailBtn) detailBtn.classList.remove('active'); }
+  function showDetail(){ if(briefBox) briefBox.style.display='none'; if(detailBox) detailBox.style.display='block'; if(detailBtn) detailBtn.classList.add('active'); if(briefBtn) briefBtn.classList.remove('active'); }
+  if(briefBtn) briefBtn.addEventListener('click', showBrief);
+  if(detailBtn) detailBtn.addEventListener('click', showDetail);
+  // Copy code
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var wrap = btn.closest('.code-wrap');
+      var code = wrap ? wrap.querySelector('code') : null;
+      if(code){ navigator.clipboard.writeText(code.innerText).then(function(){ btn.textContent='Copied ✓'; setTimeout(function(){btn.textContent='Copy';},1500); }); }
+    });
+  });
+  // MCQ
+  document.querySelectorAll('.mcq').forEach(function(mcq){
+    var correct = mcq.getAttribute('data-correct');
+    var fb = mcq.querySelector('.mcq-feedback');
+    mcq.querySelectorAll('.opt').forEach(function(opt){
+      opt.addEventListener('click', function(){
+        mcq.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('correct','wrong'); });
+        if(opt.getAttribute('data-val')===correct){ opt.classList.add('correct'); if(fb){ fb.textContent='✓ Correct! Well done.'; fb.style.color='#16a34a'; } }
+        else{ opt.classList.add('wrong'); if(fb){ fb.textContent='✗ Not correct. Try again — see Detailed Notes above.'; fb.style.color='#dc2626'; } }
+      });
+    });
+  });
+  // Mark complete + progress
+  var doneKey = 'esd-done-';
+  var pageId = document.body.getAttribute('data-page');
+  var check = document.getElementById('markDone');
+  function refreshDone(){
+    var total = document.querySelectorAll('.side-link').length;
+    var done = 0;
+    document.querySelectorAll('.side-link').forEach(function(el){
+      var id = el.getAttribute('data-id');
+      if(id && localStorage.getItem(doneKey+id)==='1'){ el.classList.add('done'); done++; }
+    });
+    var fill = document.getElementById('progressFill');
+    var txt = document.getElementById('progressText');
+    if(fill && total>0){ var pct = Math.round(done/total*100); fill.style.width = pct+'%'; if(txt) txt.textContent = done+' / '+total+' topics completed ('+pct+'%)'; }
+    if(check && pageId){ check.checked = localStorage.getItem(doneKey+pageId)==='1'; }
+  }
+  if(check && pageId){ check.addEventListener('change', function(){ localStorage.setItem(doneKey+pageId, check.checked?'1':'0'); refreshDone(); }); }
+  refreshDone();
+  // Back to top
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){ if(toTop){ toTop.style.display = window.scrollY>400 ? 'block':'none'; } });
+  if(toTop){ toTop.addEventListener('click', function(){ window.scrollTo({top:0,behavior:'smooth'}); }); }
+  // Print
+  var printBtn = document.getElementById('printBtn');
+  if(printBtn){ printBtn.addEventListener('click', function(){ window.print(); }); }
+});
+</script>
+</body>
+</html>

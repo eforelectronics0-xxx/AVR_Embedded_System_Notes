@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2.10 Basics of Serial Communication | Embedded System Design — B.Sc. Electronic Science Sem VI</title>
+<meta name="description" content="Detailed notes for Embedded System Design (DSC-18 BSES363T) — NEP 2.0 New Arts, Commerce and Science College, Ahmednagar (Autonomous)">
+<style>/* Embedded System Design - Interactive Notes Theme */
+:root{
+  --navy:#0f2a44; --navy2:#14365e; --saffron:#f59e0b; --saffron2:#ff9933;
+  --teal:#0d9488; --bg:#f4f6fb; --card:#ffffff; --text:#1e293b; --muted:#64748b;
+  --border:#e2e8f0; --code-bg:#0f172a; --code-text:#e2e8f0;
+  --green:#16a34a; --red:#dc2626; --blue:#2563eb;
+  --radius:14px; --shadow:0 4px 24px rgba(15,42,68,.08);
+}
+[data-theme="dark"]{
+  --bg:#0b1220; --card:#111c30; --text:#e2e8f0; --muted:#94a3b8;
+  --border:#1e3a5f; --code-bg:#020617; --shadow:0 4px 24px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+/* Top header */
+.topbar{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:14px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.2)}
+.topbar .logo{width:48px;height:48px;background:var(--saffron);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.topbar h1{font-size:15px;margin:0;line-height:1.3}
+.topbar p{margin:2px 0 0;font-size:12px;opacity:.85}
+.topbar .spacer{flex:1}
+.icon-btn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:10px;padding:8px 12px;cursor:pointer;font-size:16px}
+.icon-btn:hover{background:rgba(255,255,255,.25)}
+.hamburger{display:none}
+/* Layout */
+.layout{display:flex;max-width:1400px;margin:0 auto;min-height:calc(100vh - 76px)}
+.sidebar{width:300px;flex-shrink:0;background:var(--card);border-right:1px solid var(--border);padding:16px;position:sticky;top:76px;height:calc(100vh - 76px);overflow-y:auto}
+.sidebar h3{margin:8px 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.search-box{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);margin-bottom:12px}
+.unit-group{margin-bottom:14px}
+.unit-title{background:var(--navy);color:#fff;padding:9px 12px;border-radius:10px;font-weight:700;font-size:13px;display:flex;justify-content:space-between;align-items:center}
+.unit-title span{background:var(--saffron);color:#111;font-size:11px;padding:2px 8px;border-radius:20px}
+.side-link{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border-radius:10px;color:var(--text);font-size:13.5px;border:1px solid transparent}
+.side-link:hover{background:var(--bg);text-decoration:none}
+.side-link.active{background:#fff7ed;border-color:#fed7aa;color:#9a3412;font-weight:700}
+[data-theme="dark"] .side-link.active{background:#1e293b;color:#fdba74;border-color:#334155}
+.side-link .num{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:1px 7px;font-size:11px;flex-shrink:0;margin-top:1px}
+.side-link.done .num{background:var(--green);color:#fff;border-color:var(--green)}
+.progress-wrap{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:14px}
+.progress-bar{height:10px;background:var(--border);border-radius:20px;overflow:hidden;margin-top:8px}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--green));width:0%;transition:width .4s}
+.main{flex:1;padding:22px 26px;min-width:0}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin-bottom:18px}
+.breadcrumb{font-size:12.5px;color:var(--muted);margin-bottom:10px}
+.breadcrumb a{color:var(--teal);font-weight:600}
+h2.page-title{margin:0 0 6px;font-size:26px;color:var(--navy)}
+[data-theme="dark"] h2.page-title{color:#fff}
+.subtitle{color:var(--muted);margin:0 0 14px}
+.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.meta-box{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:12px;text-align:center}
+.meta-box b{display:block;font-size:18px;color:var(--navy)}
+[data-theme="dark"] .meta-box b{color:#fff}
+.meta-box span{font-size:12px;color:var(--muted)}
+/* Tabs */
+.tabs{display:flex;gap:8px;margin:16px 0;flex-wrap:wrap}
+.tab-btn{padding:10px 18px;border-radius:30px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;font-weight:700}
+.tab-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.brief-box{background:#fffbeb;border:1px solid #fde68a;border-left:6px solid var(--saffron);border-radius:12px;padding:16px}
+[data-theme="dark"] .brief-box{background:#1c1917;border-color:#78350f}
+.brief-box h4{margin:0 0 8px;color:#92400e}
+[data-theme="dark"] .brief-box h4{color:#fbbf24}
+h3.sec{color:var(--navy);border-bottom:3px solid var(--saffron);padding-bottom:6px;margin:22px 0 12px}
+[data-theme="dark"] h3.sec{color:#fff}
+h4.sub{color:var(--teal);margin:16px 0 8px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th{background:var(--navy);color:#fff;padding:10px;text-align:left}
+td{padding:9px 10px;border:1px solid var(--border)}
+tr:nth-child(even) td{background:var(--bg)}
+/* Code */
+.code-wrap{position:relative;margin:12px 0}
+.code-head{display:flex;justify-content:space-between;align-items:center;background:#1e293b;color:#fff;padding:8px 12px;border-radius:10px 10px 0 0;font-size:12px}
+.copy-btn{background:var(--saffron);border:none;color:#111;padding:5px 12px;border-radius:8px;cursor:pointer;font-weight:700;font-size:12px}
+pre{background:var(--code-bg);color:var(--code-text);padding:16px;border-radius:0 0 10px 10px;overflow-x:auto;font-size:13px;line-height:1.6;margin:0}
+code{font-family:Consolas,'Courier New',monospace}
+.inline-code{background:var(--bg);border:1px solid var(--border);padding:2px 7px;border-radius:6px;font-size:13px}
+/* Diagrams - CSS block diagrams */
+.diagram{background:linear-gradient(180deg,#f8fafc,#eff6ff);border:2px dashed #93c5fd;border-radius:16px;padding:20px;margin:16px 0;text-align:center}
+[data-theme="dark"] .diagram{background:#0f172a;border-color:#334155}
+.diagram-title{font-weight:800;color:var(--navy);margin-bottom:14px}
+[data-theme="dark"] .diagram-title{color:#fff}
+.d-row{display:flex;gap:12px;justify-content:center;align-items:stretch;flex-wrap:wrap}
+.d-col{display:flex;flex-direction:column;gap:12px;align-items:center}
+.d-box{background:#fff;border:2px solid var(--navy);border-radius:12px;padding:12px 14px;min-width:130px;flex:1;max-width:220px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+[data-theme="dark"] .d-box{background:#1e293b;color:#fff}
+.d-box b{display:block;font-size:14px}
+.d-box span{font-size:12px;color:var(--muted)}
+.d-box.cpu{background:var(--navy);color:#fff;border-color:var(--navy)}
+.d-box.cpu span{color:#bfdbfe}
+.d-box.mem{background:#fef3c7;border-color:#d97706}
+.d-box.io{background:#dcfce7;border-color:#16a34a}
+.d-box.peri{background:#e0e7ff;border-color:#4f46e5}
+.d-arrow{font-size:22px;color:var(--navy);align-self:center;font-weight:900}
+.d-arrow-v{font-size:20px;color:var(--navy);line-height:1}
+.d-note{font-size:12px;color:var(--muted);margin-top:10px}
+.bus-line{height:4px;background:var(--navy);border-radius:4px;margin:10px 0;position:relative}
+.bus-line::after{content:'BUS';position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:var(--saffron);color:#111;font-size:10px;font-weight:800;padding:1px 8px;border-radius:10px}
+.pin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:10px}
+.pin{background:#fff;border:1px solid var(--border);border-radius:10px;padding:8px;font-size:12px}
+[data-theme="dark"] .pin{background:#1e293b}
+.pin b{color:var(--navy)}
+[data-theme="dark"] .pin b{color:#fbbf24}
+img.responsive{max-width:100%;height:auto;max-height:420px;object-fit:contain;border-radius:12px;border:1px solid var(--border);display:block;margin:12px auto}
+.img-caption{text-align:center;font-size:12.5px;color:var(--muted);margin-top:-6px}
+.img-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.img-card{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:10px;margin:18px 0}
+.img-card img{width:100%;height:auto;max-height:380px;object-fit:contain;border-radius:8px;display:block;margin:0 auto}
+.img-card p{font-size:12.5px;margin:8px 0 0;text-align:center;color:var(--muted)}
+/* MCQ */
+.mcq{border:1px solid var(--border);border-radius:12px;padding:14px;margin:12px 0;background:var(--bg)}
+.mcq p{margin:0 0 10px;font-weight:700}
+.opt{display:block;padding:8px 12px;border:1px solid var(--border);border-radius:10px;margin:6px 0;cursor:pointer;background:var(--card)}
+.opt:hover{border-color:var(--teal)}
+.opt.correct{background:#dcfce7;border-color:var(--green);color:#14532d}
+.opt.wrong{background:#fee2e2;border-color:var(--red);color:#7f1d1d}
+.mcq-feedback{font-size:13px;margin-top:8px;font-weight:700}
+.keypoints{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:16px}
+[data-theme="dark"] .keypoints{background:#052e16;border-color:#065f46}
+.assignment{background:#fdf2f8;border:1px solid #fbcfe8;border-radius:12px;padding:18px}
+[data-theme="dark"] .assignment{background:#1e1b2e;border-color:#4c1d95}
+.assignment h3{margin-top:0;color:#9d174d}
+[data-theme="dark"] .assignment h3{color:#f9a8d4}
+.assignment ol li{margin:8px 0}
+.btn{display:inline-block;padding:10px 18px;border-radius:10px;font-weight:700;cursor:pointer;border:none;font-size:14px}
+.btn-primary{background:var(--navy);color:#fff}
+.btn-saffron{background:var(--saffron);color:#111}
+.btn-outline{background:transparent;border:2px solid var(--navy);color:var(--navy)}
+[data-theme="dark"] .btn-outline{border-color:#fff;color:#fff}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.nav-prev-next{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.nav-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px}
+.nav-card:hover{border-color:var(--saffron);text-decoration:none}
+.nav-card small{color:var(--muted);display:block}
+.nav-card b{color:var(--navy)}
+[data-theme="dark"] .nav-card b{color:#fff}
+.footer{background:var(--navy);color:#fff;text-align:center;padding:22px;margin-top:30px;font-size:13px}
+.footer a{color:#fbbf24}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.toc-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+.toc-card h4{margin:0 0 8px;color:var(--navy)}
+[data-theme="dark"] .toc-card h4{color:#fff}
+.toc-card ul{margin:8px 0;padding-left:18px;font-size:13.5px}
+.toc-card li{margin:4px 0}
+.badge{display:inline-block;background:var(--saffron);color:#111;font-size:11px;font-weight:800;padding:3px 10px;border-radius:20px}
+.badge-teal{background:var(--teal);color:#fff}
+.badge-navy{background:var(--navy);color:#fff}
+#toTop{position:fixed;right:18px;bottom:18px;width:48px;height:48px;border-radius:50%;background:var(--saffron);border:none;font-size:20px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);display:none;z-index:99}
+.check-done{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-top:12px;cursor:pointer;font-size:14px}
+@media(max-width:900px){
+  .sidebar{position:fixed;left:0;top:0;height:100vh;z-index:200;transform:translateX(-100%);transition:transform .3s;box-shadow:4px 0 20px rgba(0,0,0,.2)}
+  .sidebar.open{transform:translateX(0)}
+  .hamburger{display:block}
+  .main{padding:16px}
+  .nav-prev-next{grid-template-columns:1fr}
+  .topbar h1{font-size:13px}
+}
+@media print{
+  .sidebar,.topbar .icon-btn,.tabs,.btn-row,#toTop{display:none!important}
+  .main{padding:0}
+  .card{box-shadow:none;border:none}
+}
+</style>
+</head>
+<body data-page="2-10">
+<header class="topbar">
+  <button class="icon-btn hamburger" id="hamburger" aria-label="Menu">☰</button>
+  <div class="logo">🔌</div>
+  <div>
+    <h1>Ahmednagar Jilha Maratha Vidya Prasarak Samaj's NEP 2.0 New Arts, Commerce and Science College, Ahmednagar (Autonomous)</h1>
+    <p>B.Sc. Electronic Science III (Major) • Embedded System Design • DSC-18 (BSES363T) • Semester VI • NEP 2.0 • ATmega16</p>
+  </div>
+  <div class="spacer"></div>
+  <button class="icon-btn" id="themeBtn" title="Dark / Light mode">🌙</button>
+  <button class="icon-btn" id="printBtn" title="Print notes">🖨️</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="progress-wrap"><b style="font-size:13px">📚 Your Progress</b><div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div><div id="progressText" style="font-size:12px;color:var(--muted);margin-top:6px">0 topics completed</div></div>
+<input class="search-box" id="searchBox" type="text" placeholder="🔍 Search topics...">
+<h3>📖 All Topics (45 Pages)</h3>
+<div class="unit-group">
+<a href="unit1.html" class="unit-title" style="text-decoration:none">Unit I — Introduction to Embedded System & Microcontroller <span>Open →</span></a>
+<a href="u1-01.html" class="side-link" data-id="1-01"><span class="num">1.1</span><span>Introduction to Embedded System</span></a>
+<a href="u1-02.html" class="side-link" data-id="1-02"><span class="num">1.2</span><span>Characteristics of Embedded Systems</span></a>
+<a href="u1-03.html" class="side-link" data-id="1-03"><span class="num">1.3</span><span>Elements of Embedded Systems</span></a>
+<a href="u1-04.html" class="side-link" data-id="1-04"><span class="num">1.4</span><span>Applications of Embedded Systems</span></a>
+<a href="u1-05.html" class="side-link" data-id="1-05"><span class="num">1.5</span><span>Embedded System Architecture</span></a>
+<a href="u1-06.html" class="side-link" data-id="1-06"><span class="num">1.6</span><span>Classification of Embedded Systems</span></a>
+<a href="u1-07.html" class="side-link" data-id="1-07"><span class="num">1.7</span><span>Challenges and Design Issues</span></a>
+<a href="u1-08.html" class="side-link" data-id="1-08"><span class="num">1.8</span><span>Microcontroller: Introduction, Classification, Applications & MCU vs MPU</span></a>
+<a href="u1-09.html" class="side-link" data-id="1-09"><span class="num">1.9</span><span>Embedded Processors, CISC vs RISC, Von Neumann vs Harvard</span></a>
+</div>
+<div class="unit-group">
+<a href="unit2.html" class="unit-title" style="text-decoration:none">Unit II — Architecture of AVR Microcontroller (ATmega16) <span>Open →</span></a>
+<a href="u2-01.html" class="side-link" data-id="2-01"><span class="num">2.1</span><span>Overview of AVR Family, Features, Classification</span></a>
+<a href="u2-02.html" class="side-link" data-id="2-02"><span class="num">2.2</span><span>AVR (ATmega16) Architecture</span></a>
+<a href="u2-03.html" class="side-link" data-id="2-03"><span class="num">2.3</span><span>General Purpose Registers in AVR</span></a>
+<a href="u2-04.html" class="side-link" data-id="2-04"><span class="num">2.4</span><span>Status Register (SREG)</span></a>
+<a href="u2-05.html" class="side-link" data-id="2-05"><span class="num">2.5</span><span>Program Counter</span></a>
+<a href="u2-06.html" class="side-link" data-id="2-06"><span class="num">2.6</span><span>Data Memory, Program ROM, EEPROM, Flash ROM</span></a>
+<a href="u2-07.html" class="side-link" data-id="2-07"><span class="num">2.7</span><span>ALU and I/O Ports</span></a>
+<a href="u2-08.html" class="side-link" data-id="2-08"><span class="num">2.8</span><span>Peripherals in AVR (ATmega16)</span></a>
+<a href="u2-09.html" class="side-link" data-id="2-09"><span class="num">2.9</span><span>Timer: Introduction, Timer vs Counter, SFRs, Delay Calculation</span></a>
+<a href="u2-10.html" class="side-link active" data-id="2-10"><span class="num">2.10</span><span>Basics of Serial Communication</span></a>
+<a href="u2-11.html" class="side-link" data-id="2-11"><span class="num">2.11</span><span>USART Operation and SFRs</span></a>
+<a href="u2-12.html" class="side-link" data-id="2-12"><span class="num">2.12</span><span>I2C and SPI: Specifications, Bus Signals, Master-Slave, SFRs</span></a>
+</div>
+<div class="unit-group">
+<a href="unit3.html" class="unit-title" style="text-decoration:none">Unit III — AVR Programming in C (ATmega16) <span>Open →</span></a>
+<a href="u3-01.html" class="side-link" data-id="3-01"><span class="num">3.1</span><span>Basic Structure of AVR C Program</span></a>
+<a href="u3-02.html" class="side-link" data-id="3-02"><span class="num">3.2</span><span>Concept of IDE</span></a>
+<a href="u3-03.html" class="side-link" data-id="3-03"><span class="num">3.3</span><span>Data Types, Operators, Library Files</span></a>
+<a href="u3-04.html" class="side-link" data-id="3-04"><span class="num">3.4</span><span>Delay Functions and Bitwise Operation Syntax</span></a>
+<a href="u3-05.html" class="side-link" data-id="3-05"><span class="num">3.5</span><span>Simple C Programs: Data Transfer, Arithmetic, Decision, Conversion</span></a>
+<a href="u3-06.html" class="side-link" data-id="3-06"><span class="num">3.6</span><span>Programming Timers 0, 1 and 2</span></a>
+<a href="u3-07.html" class="side-link" data-id="3-07"><span class="num">3.7</span><span>Serial Port Programming (USART)</span></a>
+<a href="u3-08.html" class="side-link" data-id="3-08"><span class="num">3.8</span><span>Programming I2C</span></a>
+<a href="u3-09.html" class="side-link" data-id="3-09"><span class="num">3.9</span><span>Programming SPI</span></a>
+</div>
+<div class="unit-group">
+<a href="unit4.html" class="unit-title" style="text-decoration:none">Unit IV — Interfacing & Applications (ATmega16) <span>Open →</span></a>
+<a href="u4-01.html" class="side-link" data-id="4-01"><span class="num">4.1</span><span>LED Interfacing</span></a>
+<a href="u4-02.html" class="side-link" data-id="4-02"><span class="num">4.2</span><span>Push Button Interfacing</span></a>
+<a href="u4-03.html" class="side-link" data-id="4-03"><span class="num">4.3</span><span>Buzzer Interfacing</span></a>
+<a href="u4-04.html" class="side-link" data-id="4-04"><span class="num">4.4</span><span>Seven Segment Display Interfacing</span></a>
+<a href="u4-05.html" class="side-link" data-id="4-05"><span class="num">4.5</span><span>Thumbwheel Switch Interfacing</span></a>
+<a href="u4-06.html" class="side-link" data-id="4-06"><span class="num">4.6</span><span>DC Motor Interfacing</span></a>
+<a href="u4-07.html" class="side-link" data-id="4-07"><span class="num">4.7</span><span>Stepper Motor Interfacing</span></a>
+<a href="u4-08.html" class="side-link" data-id="4-08"><span class="num">4.8</span><span>Relay Interfacing</span></a>
+<a href="u4-09.html" class="side-link" data-id="4-09"><span class="num">4.9</span><span>16×2 LCD Interfacing</span></a>
+<a href="u4-10.html" class="side-link" data-id="4-10"><span class="num">4.10</span><span>DAC Interfacing (Waveform Generation)</span></a>
+<a href="u4-11.html" class="side-link" data-id="4-11"><span class="num">4.11</span><span>Case Study: Traffic Light Controller</span></a>
+<a href="u4-12.html" class="side-link" data-id="4-12"><span class="num">4.12</span><span>Case Study: Single Digit Event Counter (Opto + SSD)</span></a>
+<a href="u4-13.html" class="side-link" data-id="4-13"><span class="num">4.13</span><span>Case Study: Real Time Clock (DS1307)</span></a>
+<a href="u4-14.html" class="side-link" data-id="4-14"><span class="num">4.14</span><span>Case Study: Temperature Monitoring (LM35)</span></a>
+<a href="u4-15.html" class="side-link" data-id="4-15"><span class="num">4.15</span><span>Case Study: Smartphone Controlled (HC-05 Bluetooth)</span></a>
+</div>
+<div style="margin-top:14px;padding:12px;background:var(--bg);border-radius:12px;font-size:12.5px"><b>📚 Books</b><ul style="margin:8px 0;padding-left:18px"><li>Mazidi et al. (PHI)</li><li>Raj Kamal (Pearson)</li><li>K. V. Shibu (TMH)</li><li>Gadre (McGraw Hill)</li><li>Vahid & Givargis</li></ul></div></aside>
+  <main class="main">
+    <div class="breadcrumb"><a href="index.html">Home</a> › <a href="unit2.html">Unit 2</a> › Topic 2.10</div>
+    <div class="card">
+      <h2 class="page-title">2.10 Basics of Serial Communication</h2>
+      <p class="subtitle">Unit II — Architecture of AVR Microcontroller (ATmega16)</p>
+      <div class="meta-grid"><div class="meta-box"><b>DSC-18</b><span>BSES363T • 2 Credits</span></div><div class="meta-box"><b>ATmega16</b><span>40-pin AVR MCU</span></div><div class="meta-box"><b>2.10</b><span>Topic Number</span></div><div class="meta-box"><b>Sem VI</b><span>CIE 30 / ESE 50</span></div></div>
+<div class="tabs"><button class="tab-btn active" id="detailBtn">📖 Detailed Notes (Full Text)</button><button class="tab-btn" id="briefBtn">⚡ Brief Summary</button></div>
+<div id="detailBox"><p><b>Data communication</b> between a microcontroller and another device (PC, sensor, another MCU) takes place either in <b>parallel</b> or <b>serial</b> form. In <b>parallel communication</b>, several bits are transferred simultaneously over separate wires — for example, 8 data lines plus strobe/handshake lines transfer one full byte in one clock. This is fast over short distances (e.g. an 8-bit LCD data bus connected to PORTB), but it requires many I/O pins, costs more in cabling and connectors, suffers from skew between lines at high speed, and is prone to crosstalk over long distances. In <b>serial communication</b>, bits are sent <b>one after another</b> over a single wire (plus a common ground and possibly a clock line). It uses very few pins, works reliably over much longer distances, is cheaper, and is the dominant method for microcontroller communication — USART, I2C and SPI on the ATmega16 are all serial interfaces. The trade-off is lower raw throughput for a given clock rate, because a byte takes at least eight bit-times, but modern serial clocks are high enough that this is rarely a limitation in embedded control.</p>
+<p>Serial links are classified by <b>direction of data flow</b> into three modes. <b>Simplex</b>: data travel in only one direction, from transmitter to receiver — for example, a microcontroller sending status text to a PC display or a sensor sending readings to a logger; one wire is enough. <b>Half-duplex</b>: data can travel in both directions, but <b>not at the same time</b> — devices take turns transmitting, e.g. a walkie-talkie or an I2C bus where SDA is shared and only one master drives it at a time. <b>Full-duplex</b>: both devices can transmit and receive <b>simultaneously</b> using separate lines — e.g. a telephone conversation, ATmega16 USART with separate TXD (PD1) and RXD (PD0) lines, or SPI with separate MOSI and MISO lines. The distinction is frequently tested in university exams with examples.</p>
+<p>The next fundamental classification is <b>synchronous versus asynchronous</b> communication. In <b>synchronous</b> communication, the transmitter and receiver share a <b>common clock signal</b> sent on a separate clock wire (SPI: SCK; I2C: SCL), so the receiver knows exactly when to sample each data bit. Frame boundaries are defined by the clock and (in SPI) a Slave Select line, or (in I2C) START/STOP conditions. Because no start/stop bits are needed per byte and both sides stay in lock-step with the clock, synchronous links achieve higher efficiency and higher speed (SPI can run up to several MHz on ATmega16; I2C up to 400 kHz). They require an extra clock wire and are best for short-distance chip-to-chip communication on the same PCB.</p>
+<figure class="img-card"><img class="responsive" src="images/serial-buses.jpg" alt="Basics of Serial Communication"><figcaption class="img-caption">Serial communication buses: USART, I2C and SPI on a trainer board</figcaption></figure>
+<p>In <b>asynchronous</b> communication (UART/USART), <b>no clock line is shared</b>. Instead, both ends agree in advance on the <b>baud rate</b> (bits per second, e.g. 9600, 19200, 57600, 115200) and each character is framed with its own synchronisation bits: a <b>start bit</b> (logic 0) marks the beginning, followed by <b>5 to 9 data bits</b> (usually 8, LSB first), an optional <b>parity bit</b> (even or odd, for single-bit error detection), and <b>1 or 2 stop bits</b> (logic 1). The receiver watches the line for the 1→0 start transition, waits half a bit time to sample the start bit at its centre, and then samples each data bit at the middle of its bit period using its locally generated clock. Because the two clocks are independent, small frequency differences accumulate across a frame; therefore both sides must use an accurate baud rate (within about ±2–3%), which is why a 16 MHz crystal is preferred over the internal RC oscillator for reliable high-baud communication. Asynchronous serial needs only two wires (TXD, RXD) plus ground, making it ideal for PC-to-MCU and Bluetooth (HC-05) links over longer distances.</p>
+<p>Important supporting concepts include <b>baud rate</b> (symbol/bit rate in bits per second; with binary signalling 1 baud = 1 bit/s), <b>framing</b> (the start + data + parity + stop format, written for example as 8N1 = 8 data bits, No parity, 1 stop bit), <b>parity checking</b> (even parity makes the total number of 1s even; odd parity makes it odd — detects a single flipped bit but cannot correct it), and <b>handshaking / flow control</b> (hardware RTS/CTS or software XON/XOFF to prevent a fast transmitter from overrunning a slow receiver). Error conditions include <b>framing error</b> (stop bit not received as expected, often due to baud mismatch), <b>overrun error</b> (new byte arrives before the previous one is read from UDR), and <b>parity error</b>. The ATmega16 USART sets flags <code>FE</code>, <code>DOR</code> (data overrun) and <code>UPE</code> in <code>UCSRA</code> to report these.</p>
+<figure class="img-card"><img class="responsive" src="images/serial-uart.png" alt="Basics of Serial Communication"><figcaption class="img-caption">UART serial communication circuit between microcontrollers</figcaption></figure>
+<p>At the physical electrical level, logic levels must be compatible. The ATmega16 uses <b>TTL/CMOS logic</b>: 0 V for logic 0 and +5 V for logic 1. A classic <b>RS-232</b> PC serial port uses inverted bipolar levels of roughly +3 to +15 V for logic 0 and −3 to −15 V for logic 1, so connecting an ATmega16 TXD directly to an RS-232 port can destroy the chip; a level converter such as <b>MAX232</b> (with charge-pump capacitors) is required. Modern USB-to-TTL adapters (CP2102, CH340, PL2303) already output 5 V/3.3 V TTL and can connect directly to PD0/PD1 (with a common ground). For long distances and noisy industrial environments, <b>RS-485</b> differential signalling offers excellent noise immunity. I2C and SPI use TTL-level open-drain or push-pull outputs respectively, with I2C requiring pull-up resistors (typically 4.7 kΩ) because its devices drive only low.</p>
+<p>To summarise for examinations: serial vs parallel (1 wire vs many, long distance/cheap vs fast/short), simplex/half-duplex/full-duplex (direction and simultaneity), synchronous/asynchronous (shared clock + higher speed vs start/stop framing + agreed baud + fewer wires), with ATmega16 examples — USART (asynchronous full-duplex, PD0/PD1), I2C/TWI (synchronous half-duplex, 2 wire), SPI (synchronous full-duplex, 4 wire).</p>
+<div style='overflow-x:auto'><table style='width:100%;border-collapse:collapse;font-size:13.5px;margin:12px 0'><thead><tr><th style='padding:8px;border:1px solid var(--border);background:var(--navy);color:#fff;text-align:left'>Feature</th><th style='padding:8px;border:1px solid var(--border);background:var(--navy);color:#fff;text-align:left'>Synchronous</th><th style='padding:8px;border:1px solid var(--border);background:var(--navy);color:#fff;text-align:left'>Asynchronous</th></tr></thead><tbody><tr><td style='padding:8px;border:1px solid var(--border)'>Clock</td><td style='padding:8px;border:1px solid var(--border)'>Common clock line (SCK/SCL)</td><td style='padding:8px;border:1px solid var(--border)'>No clock line; agreed baud rate</td></tr><tr><td style='padding:8px;border:1px solid var(--border)'>Framing</td><td style='padding:8px;border:1px solid var(--border)'>No start/stop bits per byte</td><td style='padding:8px;border:1px solid var(--border)'>Start bit + data bits + optional parity + stop bit(s)</td></tr><tr><td style='padding:8px;border:1px solid var(--border)'>Speed</td><td style='padding:8px;border:1px solid var(--border)'>Higher (SPI up to MHz, I2C 400 kHz)</td><td style='padding:8px;border:1px solid var(--border)'>Lower (typically 9600–115200 bps)</td></tr><tr><td style='padding:8px;border:1px solid var(--border)'>Wire count</td><td style='padding:8px;border:1px solid var(--border)'>Clock + data (+ SS in SPI)</td><td style='padding:8px;border:1px solid var(--border)'>TXD + RXD (+ GND)</td></tr><tr><td style='padding:8px;border:1px solid var(--border)'>Error checking</td><td style='padding:8px;border:1px solid var(--border)'>Protocol-level (ACK in I2C)</td><td style='padding:8px;border:1px solid var(--border)'>Parity, framing error, overrun</td></tr><tr><td style='padding:8px;border:1px solid var(--border)'>ATmega16 examples</td><td style='padding:8px;border:1px solid var(--border)'>SPI, TWI/I2C</td><td style='padding:8px;border:1px solid var(--border)'>USART</td></tr></tbody></table></div>
+<div class="diagram"><div class="diagram-title">Asynchronous Serial Frame (8N1 example)</div><div class="d-row"><div class="d-box"><b>Start bit</b><span class="sub">0 (1 bit)</span></div><div class="d-box"><b>D0..D7</b><span class="sub">8 data bits, LSB first</span></div><div class="d-box"><b>Stop bit</b><span class="sub">1 (1 bit)</span></div></div><p class="img-caption" style="margin-top:12px">Line idles HIGH (1). Falling edge at start bit synchronises the receiver; each bit is sampled at its centre using the locally generated baud clock.</p></div>
+<div class="keypoints"><h4>⭐ Exam Key Points</h4><ul><li>Baud rate = bits per second; both ends must match (typically within ±2–3%).</li><li>8N1 = 8 data bits, No parity, 1 stop bit (+ 1 start bit = 10 bits/character).</li><li>Simplex = 1 direction; Half-duplex = both directions alternately; Full-duplex = both simultaneously.</li><li>Synchronous shares a clock (SPI/I2C); Asynchronous uses start/stop framing (USART).</li><li>ATmega16 is TTL 5 V; use MAX232 for RS-232 or a USB-TTL converter for PC.</li></ul></div></div>
+<div id="briefBox" class="brief-box" style="display:none"><h4>⚡ Brief Summary</h4><p><b>Serial vs Parallel:</b> Serial sends bits one at a time on 1 data wire (few pins, low cost, long distance, slower per wire; ATmega16 USART/I2C/SPI); Parallel sends n bits together on n wires (fast, short distance, many pins; LCD 8-bit bus). <b>Direction:</b> Simplex = one direction only (MCU → PC print); Half-duplex = both ways but one at a time (I2C, walkie-talkie); Full-duplex = both ways simultaneously (USART TXD/RXD, SPI MOSI/MISO, telephone). <b>Synchronous:</b> shared clock wire (SPI SCK, I2C SCL) → no start/stop overhead, high speed. <b>Asynchronous:</b> no clock; both agree on baud rate; each frame = start bit (0) + 5–9 data bits (LSB first) + optional parity + 1–2 stop bits (1); e.g. 9600 8N1. Errors: framing, overrun (DOR), parity (UPE). TTL 0/5 V ≠ RS-232 ±(3–15) V → use MAX232; USB-TTL adapters (CH340/CP2102) connect directly to PD0/PD1.”</p></div>
+<h3 class="sec">✅ Self-Check MCQs</h3>
+<div class="mcq" data-correct="2"><p>Which communication mode allows transmission in both directions simultaneously?</p><span class="opt" data-val="0">A. Simplex</span><span class="opt" data-val="1">B. Half-duplex</span><span class="opt" data-val="2">C. Full-duplex</span><span class="opt" data-val="3">D. None of these</span><div class="mcq-feedback"></div><div style="font-size:12px;color:var(--muted)">USART and SPI are full-duplex with separate TX/RX or MOSI/MISO lines.</div></div>
+<div class="mcq" data-correct="1"><p>In asynchronous serial communication, synchronisation is achieved by:</p><span class="opt" data-val="0">A. A shared clock wire</span><span class="opt" data-val="1">B. Start and stop bits with an agreed baud rate</span><span class="opt" data-val="2">C. A chip-select line</span><span class="opt" data-val="3">D. Parity bits only</span><div class="mcq-feedback"></div><div style="font-size:12px;color:var(--muted)">Start bit aligns the receiver; baud rate sets the sampling instants.</div></div>
+<div class="mcq" data-correct="1"><p>A frame with 8 data bits, no parity and 1 stop bit is written as:</p><span class="opt" data-val="0">A. 8E1</span><span class="opt" data-val="1">B. 8N1</span><span class="opt" data-val="2">C. 8N2</span><span class="opt" data-val="3">D. 7O1</span><div class="mcq-feedback"></div><div style="font-size:12px;color:var(--muted)">N = No parity.</div></div>
+<label class="check-done"><input type="checkbox" id="markDone"> <span><b>Mark this topic as completed</b> — your progress is saved in this browser.</span></label>
+<div class="nav-prev-next"><a class="nav-card" href="u2-09.html"><small>← Previous</small><b>2.9 Timer: Introduction, Timer vs Counter, SFRs, Delay Calculation</b></a><a class="nav-card" href="u2-11.html" style="text-align:right"><small>Next →</small><b>2.11 USART Operation and SFRs</b></a></div>
+    </div>
+    <div class="footer">
+      <b>Embedded System Design — Detailed Notes (ATmega16)</b> • For students of NEP 2.0 New Arts, Commerce and Science College, Ahmednagar (Autonomous) only • B.Sc. Electronic Science Sem VI (DSC-18 BSES363T)<br>
+      <a href="index.html">← Back to Home / Index</a> • Made for classroom learning • Images: educational use
+    </div>
+  </main>
+</div>
+<button id="toTop" title="Back to top">↑</button>
+<script>// Interactive Notes - Embedded System Design
+document.addEventListener('DOMContentLoaded', function(){
+  // Dark mode
+  var themeBtn = document.getElementById('themeBtn');
+  var saved = localStorage.getItem('esd-theme');
+  if(saved==='dark'){ document.documentElement.setAttribute('data-theme','dark'); if(themeBtn) themeBtn.textContent='☀️'; }
+  if(themeBtn){ themeBtn.addEventListener('click', function(){
+    var cur = document.documentElement.getAttribute('data-theme');
+    if(cur==='dark'){ document.documentElement.removeAttribute('data-theme'); localStorage.setItem('esd-theme','light'); themeBtn.textContent='🌙'; }
+    else{ document.documentElement.setAttribute('data-theme','dark'); localStorage.setItem('esd-theme','dark'); themeBtn.textContent='☀️'; }
+  });}
+  // Sidebar toggle
+  var ham = document.getElementById('hamburger');
+  var side = document.getElementById('sidebar');
+  if(ham && side){ ham.addEventListener('click', function(){ side.classList.toggle('open'); }); }
+  // Search filter
+  var search = document.getElementById('searchBox');
+  if(search){ search.addEventListener('input', function(){
+    var q = search.value.toLowerCase();
+    document.querySelectorAll('.side-link').forEach(function(el){
+      el.style.display = el.textContent.toLowerCase().includes(q) ? 'flex' : 'none';
+    });
+    document.querySelectorAll('.unit-group').forEach(function(g){
+      var any = false;
+      g.querySelectorAll('.side-link').forEach(function(el){ if(el.style.display!=='none') any=true; });
+      g.style.display = any ? 'block' : 'none';
+    });
+  });}
+  // Tabs Brief / Detailed
+  var briefBtn = document.getElementById('briefBtn');
+  var detailBtn = document.getElementById('detailBtn');
+  var briefBox = document.getElementById('briefBox');
+  var detailBox = document.getElementById('detailBox');
+  function showBrief(){ if(briefBox) briefBox.style.display='block'; if(detailBox) detailBox.style.display='none'; if(briefBtn) briefBtn.classList.add('active'); if(detailBtn) detailBtn.classList.remove('active'); }
+  function showDetail(){ if(briefBox) briefBox.style.display='none'; if(detailBox) detailBox.style.display='block'; if(detailBtn) detailBtn.classList.add('active'); if(briefBtn) briefBtn.classList.remove('active'); }
+  if(briefBtn) briefBtn.addEventListener('click', showBrief);
+  if(detailBtn) detailBtn.addEventListener('click', showDetail);
+  // Copy code
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var wrap = btn.closest('.code-wrap');
+      var code = wrap ? wrap.querySelector('code') : null;
+      if(code){ navigator.clipboard.writeText(code.innerText).then(function(){ btn.textContent='Copied ✓'; setTimeout(function(){btn.textContent='Copy';},1500); }); }
+    });
+  });
+  // MCQ
+  document.querySelectorAll('.mcq').forEach(function(mcq){
+    var correct = mcq.getAttribute('data-correct');
+    var fb = mcq.querySelector('.mcq-feedback');
+    mcq.querySelectorAll('.opt').forEach(function(opt){
+      opt.addEventListener('click', function(){
+        mcq.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('correct','wrong'); });
+        if(opt.getAttribute('data-val')===correct){ opt.classList.add('correct'); if(fb){ fb.textContent='✓ Correct! Well done.'; fb.style.color='#16a34a'; } }
+        else{ opt.classList.add('wrong'); if(fb){ fb.textContent='✗ Not correct. Try again — see Detailed Notes above.'; fb.style.color='#dc2626'; } }
+      });
+    });
+  });
+  // Mark complete + progress
+  var doneKey = 'esd-done-';
+  var pageId = document.body.getAttribute('data-page');
+  var check = document.getElementById('markDone');
+  function refreshDone(){
+    var total = document.querySelectorAll('.side-link').length;
+    var done = 0;
+    document.querySelectorAll('.side-link').forEach(function(el){
+      var id = el.getAttribute('data-id');
+      if(id && localStorage.getItem(doneKey+id)==='1'){ el.classList.add('done'); done++; }
+    });
+    var fill = document.getElementById('progressFill');
+    var txt = document.getElementById('progressText');
+    if(fill && total>0){ var pct = Math.round(done/total*100); fill.style.width = pct+'%'; if(txt) txt.textContent = done+' / '+total+' topics completed ('+pct+'%)'; }
+    if(check && pageId){ check.checked = localStorage.getItem(doneKey+pageId)==='1'; }
+  }
+  if(check && pageId){ check.addEventListener('change', function(){ localStorage.setItem(doneKey+pageId, check.checked?'1':'0'); refreshDone(); }); }
+  refreshDone();
+  // Back to top
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){ if(toTop){ toTop.style.display = window.scrollY>400 ? 'block':'none'; } });
+  if(toTop){ toTop.addEventListener('click', function(){ window.scrollTo({top:0,behavior:'smooth'}); }); }
+  // Print
+  var printBtn = document.getElementById('printBtn');
+  if(printBtn){ printBtn.addEventListener('click', function(){ window.print(); }); }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3.5 Simple C Programs: Data Transfer, Arithmetic, Decision Making & Code Conversion | Embedded System Design — B.Sc. Electronic Science Sem VI</title>
+<meta name="description" content="Detailed notes for Embedded System Design (DSC-18 BSES363T) — NEP 2.0 New Arts, Commerce and Science College, Ahmednagar (Autonomous)">
+<style>/* Embedded System Design - Interactive Notes Theme */
+:root{
+  --navy:#0f2a44; --navy2:#14365e; --saffron:#f59e0b; --saffron2:#ff9933;
+  --teal:#0d9488; --bg:#f4f6fb; --card:#ffffff; --text:#1e293b; --muted:#64748b;
+  --border:#e2e8f0; --code-bg:#0f172a; --code-text:#e2e8f0;
+  --green:#16a34a; --red:#dc2626; --blue:#2563eb;
+  --radius:14px; --shadow:0 4px 24px rgba(15,42,68,.08);
+}
+[data-theme="dark"]{
+  --bg:#0b1220; --card:#111c30; --text:#e2e8f0; --muted:#94a3b8;
+  --border:#1e3a5f; --code-bg:#020617; --shadow:0 4px 24px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+/* Top header */
+.topbar{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:14px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.2)}
+.topbar .logo{width:48px;height:48px;background:var(--saffron);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.topbar h1{font-size:15px;margin:0;line-height:1.3}
+.topbar p{margin:2px 0 0;font-size:12px;opacity:.85}
+.topbar .spacer{flex:1}
+.icon-btn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:10px;padding:8px 12px;cursor:pointer;font-size:16px}
+.icon-btn:hover{background:rgba(255,255,255,.25)}
+.hamburger{display:none}
+/* Layout */
+.layout{display:flex;max-width:1400px;margin:0 auto;min-height:calc(100vh - 76px)}
+.sidebar{width:300px;flex-shrink:0;background:var(--card);border-right:1px solid var(--border);padding:16px;position:sticky;top:76px;height:calc(100vh - 76px);overflow-y:auto}
+.sidebar h3{margin:8px 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.search-box{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);margin-bottom:12px}
+.unit-group{margin-bottom:14px}
+.unit-title{background:var(--navy);color:#fff;padding:9px 12px;border-radius:10px;font-weight:700;font-size:13px;display:flex;justify-content:space-between;align-items:center}
+.unit-title span{background:var(--saffron);color:#111;font-size:11px;padding:2px 8px;border-radius:20px}
+.side-link{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border-radius:10px;color:var(--text);font-size:13.5px;border:1px solid transparent}
+.side-link:hover{background:var(--bg);text-decoration:none}
+.side-link.active{background:#fff7ed;border-color:#fed7aa;color:#9a3412;font-weight:700}
+[data-theme="dark"] .side-link.active{background:#1e293b;color:#fdba74;border-color:#334155}
+.side-link .num{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:1px 7px;font-size:11px;flex-shrink:0;margin-top:1px}
+.side-link.done .num{background:var(--green);color:#fff;border-color:var(--green)}
+.progress-wrap{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:14px}
+.progress-bar{height:10px;background:var(--border);border-radius:20px;overflow:hidden;margin-top:8px}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--green));width:0%;transition:width .4s}
+.main{flex:1;padding:22px 26px;min-width:0}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin-bottom:18px}
+.breadcrumb{font-size:12.5px;color:var(--muted);margin-bottom:10px}
+.breadcrumb a{color:var(--teal);font-weight:600}
+h2.page-title{margin:0 0 6px;font-size:26px;color:var(--navy)}
+[data-theme="dark"] h2.page-title{color:#fff}
+.subtitle{color:var(--muted);margin:0 0 14px}
+.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.meta-box{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:12px;text-align:center}
+.meta-box b{display:block;font-size:18px;color:var(--navy)}
+[data-theme="dark"] .meta-box b{color:#fff}
+.meta-box span{font-size:12px;color:var(--muted)}
+/* Tabs */
+.tabs{display:flex;gap:8px;margin:16px 0;flex-wrap:wrap}
+.tab-btn{padding:10px 18px;border-radius:30px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;font-weight:700}
+.tab-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.brief-box{background:#fffbeb;border:1px solid #fde68a;border-left:6px solid var(--saffron);border-radius:12px;padding:16px}
+[data-theme="dark"] .brief-box{background:#1c1917;border-color:#78350f}
+.brief-box h4{margin:0 0 8px;color:#92400e}
+[data-theme="dark"] .brief-box h4{color:#fbbf24}
+h3.sec{color:var(--navy);border-bottom:3px solid var(--saffron);padding-bottom:6px;margin:22px 0 12px}
+[data-theme="dark"] h3.sec{color:#fff}
+h4.sub{color:var(--teal);margin:16px 0 8px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th{background:var(--navy);color:#fff;padding:10px;text-align:left}
+td{padding:9px 10px;border:1px solid var(--border)}
+tr:nth-child(even) td{background:var(--bg)}
+/* Code */
+.code-wrap{position:relative;margin:12px 0}
+.code-head{display:flex;justify-content:space-between;align-items:center;background:#1e293b;color:#fff;padding:8px 12px;border-radius:10px 10px 0 0;font-size:12px}
+.copy-btn{background:var(--saffron);border:none;color:#111;padding:5px 12px;border-radius:8px;cursor:pointer;font-weight:700;font-size:12px}
+pre{background:var(--code-bg);color:var(--code-text);padding:16px;border-radius:0 0 10px 10px;overflow-x:auto;font-size:13px;line-height:1.6;margin:0}
+code{font-family:Consolas,'Courier New',monospace}
+.inline-code{background:var(--bg);border:1px solid var(--border);padding:2px 7px;border-radius:6px;font-size:13px}
+/* Diagrams - CSS block diagrams */
+.diagram{background:linear-gradient(180deg,#f8fafc,#eff6ff);border:2px dashed #93c5fd;border-radius:16px;padding:20px;margin:16px 0;text-align:center}
+[data-theme="dark"] .diagram{background:#0f172a;border-color:#334155}
+.diagram-title{font-weight:800;color:var(--navy);margin-bottom:14px}
+[data-theme="dark"] .diagram-title{color:#fff}
+.d-row{display:flex;gap:12px;justify-content:center;align-items:stretch;flex-wrap:wrap}
+.d-col{display:flex;flex-direction:column;gap:12px;align-items:center}
+.d-box{background:#fff;border:2px solid var(--navy);border-radius:12px;padding:12px 14px;min-width:130px;flex:1;max-width:220px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+[data-theme="dark"] .d-box{background:#1e293b;color:#fff}
+.d-box b{display:block;font-size:14px}
+.d-box span{font-size:12px;color:var(--muted)}
+.d-box.cpu{background:var(--navy);color:#fff;border-color:var(--navy)}
+.d-box.cpu span{color:#bfdbfe}
+.d-box.mem{background:#fef3c7;border-color:#d97706}
+.d-box.io{background:#dcfce7;border-color:#16a34a}
+.d-box.peri{background:#e0e7ff;border-color:#4f46e5}
+.d-arrow{font-size:22px;color:var(--navy);align-self:center;font-weight:900}
+.d-arrow-v{font-size:20px;color:var(--navy);line-height:1}
+.d-note{font-size:12px;color:var(--muted);margin-top:10px}
+.bus-line{height:4px;background:var(--navy);border-radius:4px;margin:10px 0;position:relative}
+.bus-line::after{content:'BUS';position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:var(--saffron);color:#111;font-size:10px;font-weight:800;padding:1px 8px;border-radius:10px}
+.pin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:10px}
+.pin{background:#fff;border:1px solid var(--border);border-radius:10px;padding:8px;font-size:12px}
+[data-theme="dark"] .pin{background:#1e293b}
+.pin b{color:var(--navy)}
+[data-theme="dark"] .pin b{color:#fbbf24}
+img.responsive{max-width:100%;height:auto;max-height:420px;object-fit:contain;border-radius:12px;border:1px solid var(--border);display:block;margin:12px auto}
+.img-caption{text-align:center;font-size:12.5px;color:var(--muted);margin-top:-6px}
+.img-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.img-card{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:10px;margin:18px 0}
+.img-card img{width:100%;height:auto;max-height:380px;object-fit:contain;border-radius:8px;display:block;margin:0 auto}
+.img-card p{font-size:12.5px;margin:8px 0 0;text-align:center;color:var(--muted)}
+/* MCQ */
+.mcq{border:1px solid var(--border);border-radius:12px;padding:14px;margin:12px 0;background:var(--bg)}
+.mcq p{margin:0 0 10px;font-weight:700}
+.opt{display:block;padding:8px 12px;border:1px solid var(--border);border-radius:10px;margin:6px 0;cursor:pointer;background:var(--card)}
+.opt:hover{border-color:var(--teal)}
+.opt.correct{background:#dcfce7;border-color:var(--green);color:#14532d}
+.opt.wrong{background:#fee2e2;border-color:var(--red);color:#7f1d1d}
+.mcq-feedback{font-size:13px;margin-top:8px;font-weight:700}
+.keypoints{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:16px}
+[data-theme="dark"] .keypoints{background:#052e16;border-color:#065f46}
+.assignment{background:#fdf2f8;border:1px solid #fbcfe8;border-radius:12px;padding:18px}
+[data-theme="dark"] .assignment{background:#1e1b2e;border-color:#4c1d95}
+.assignment h3{margin-top:0;color:#9d174d}
+[data-theme="dark"] .assignment h3{color:#f9a8d4}
+.assignment ol li{margin:8px 0}
+.btn{display:inline-block;padding:10px 18px;border-radius:10px;font-weight:700;cursor:pointer;border:none;font-size:14px}
+.btn-primary{background:var(--navy);color:#fff}
+.btn-saffron{background:var(--saffron);color:#111}
+.btn-outline{background:transparent;border:2px solid var(--navy);color:var(--navy)}
+[data-theme="dark"] .btn-outline{border-color:#fff;color:#fff}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.nav-prev-next{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.nav-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px}
+.nav-card:hover{border-color:var(--saffron);text-decoration:none}
+.nav-card small{color:var(--muted);display:block}
+.nav-card b{color:var(--navy)}
+[data-theme="dark"] .nav-card b{color:#fff}
+.footer{background:var(--navy);color:#fff;text-align:center;padding:22px;margin-top:30px;font-size:13px}
+.footer a{color:#fbbf24}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.toc-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+.toc-card h4{margin:0 0 8px;color:var(--navy)}
+[data-theme="dark"] .toc-card h4{color:#fff}
+.toc-card ul{margin:8px 0;padding-left:18px;font-size:13.5px}
+.toc-card li{margin:4px 0}
+.badge{display:inline-block;background:var(--saffron);color:#111;font-size:11px;font-weight:800;padding:3px 10px;border-radius:20px}
+.badge-teal{background:var(--teal);color:#fff}
+.badge-navy{background:var(--navy);color:#fff}
+#toTop{position:fixed;right:18px;bottom:18px;width:48px;height:48px;border-radius:50%;background:var(--saffron);border:none;font-size:20px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);display:none;z-index:99}
+.check-done{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-top:12px;cursor:pointer;font-size:14px}
+@media(max-width:900px){
+  .sidebar{position:fixed;left:0;top:0;height:100vh;z-index:200;transform:translateX(-100%);transition:transform .3s;box-shadow:4px 0 20px rgba(0,0,0,.2)}
+  .sidebar.open{transform:translateX(0)}
+  .hamburger{display:block}
+  .main{padding:16px}
+  .nav-prev-next{grid-template-columns:1fr}
+  .topbar h1{font-size:13px}
+}
+@media print{
+  .sidebar,.topbar .icon-btn,.tabs,.btn-row,#toTop{display:none!important}
+  .main{padding:0}
+  .card{box-shadow:none;border:none}
+}
+</style>
+</head>
+<body data-page="3-05">
+<header class="topbar">
+  <button class="icon-btn hamburger" id="hamburger" aria-label="Menu">☰</button>
+  <div class="logo">🔌</div>
+  <div>
+    <h1>Ahmednagar Jilha Maratha Vidya Prasarak Samaj's NEP 2.0 New Arts, Commerce and Science College, Ahmednagar (Autonomous)</h1>
+    <p>B.Sc. Electronic Science III (Major) • Embedded System Design • DSC-18 (BSES363T) • Semester VI • NEP 2.0 • ATmega16</p>
+  </div>
+  <div class="spacer"></div>
+  <button class="icon-btn" id="themeBtn" title="Dark / Light mode">🌙</button>
+  <button class="icon-btn" id="printBtn" title="Print notes">🖨️</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="progress-wrap"><b style="font-size:13px">📚 Your Progress</b><div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div><div id="progressText" style="font-size:12px;color:var(--muted);margin-top:6px">0 topics completed</div></div>
+<input class="search-box" id="searchBox" type="text" placeholder="🔍 Search topics...">
+<h3>📖 All Topics (45 Pages)</h3>
+<div class="unit-group">
+<a href="unit1.html" class="unit-title" style="text-decoration:none">Unit I — Introduction to Embedded System & Microcontroller <span>Open →</span></a>
+<a href="u1-01.html" class="side-link" data-id="1-01"><span class="num">1.1</span><span>Introduction to Embedded System</span></a>
+<a href="u1-02.html" class="side-link" data-id="1-02"><span class="num">1.2</span><span>Characteristics of Embedded Systems</span></a>
+<a href="u1-03.html" class="side-link" data-id="1-03"><span class="num">1.3</span><span>Elements of Embedded Systems</span></a>
+<a href="u1-04.html" class="side-link" data-id="1-04"><span class="num">1.4</span><span>Applications of Embedded Systems</span></a>
+<a href="u1-05.html" class="side-link" data-id="1-05"><span class="num">1.5</span><span>Embedded System Architecture</span></a>
+<a href="u1-06.html" class="side-link" data-id="1-06"><span class="num">1.6</span><span>Classification of Embedded Systems</span></a>
+<a href="u1-07.html" class="side-link" data-id="1-07"><span class="num">1.7</span><span>Challenges and Design Issues</span></a>
+<a href="u1-08.html" class="side-link" data-id="1-08"><span class="num">1.8</span><span>Microcontroller: Introduction, Classification, Applications & MCU vs MPU</span></a>
+<a href="u1-09.html" class="side-link" data-id="1-09"><span class="num">1.9</span><span>Embedded Processors, CISC vs RISC, Von Neumann vs Harvard</span></a>
+</div>
+<div class="unit-group">
+<a href="unit2.html" class="unit-title" style="text-decoration:none">Unit II — Architecture of AVR Microcontroller (ATmega16) <span>Open →</span></a>
+<a href="u2-01.html" class="side-link" data-id="2-01"><span class="num">2.1</span><span>Overview of AVR Family, Features, Classification</span></a>
+<a href="u2-02.html" class="side-link" data-id="2-02"><span class="num">2.2</span><span>AVR (ATmega16) Architecture</span></a>
+<a href="u2-03.html" class="side-link" data-id="2-03"><span class="num">2.3</span><span>General Purpose Registers in AVR</span></a>
+<a href="u2-04.html" class="side-link" data-id="2-04"><span class="num">2.4</span><span>Status Register (SREG)</span></a>
+<a href="u2-05.html" class="side-link" data-id="2-05"><span class="num">2.5</span><span>Program Counter</span></a>
+<a href="u2-06.html" class="side-link" data-id="2-06"><span class="num">2.6</span><span>Data Memory, Program ROM, EEPROM, Flash ROM</span></a>
+<a href="u2-07.html" class="side-link" data-id="2-07"><span class="num">2.7</span><span>ALU and I/O Ports</span></a>
+<a href="u2-08.html" class="side-link" data-id="2-08"><span class="num">2.8</span><span>Peripherals in AVR (ATmega16)</span></a>
+<a href="u2-09.html" class="side-link" data-id="2-09"><span class="num">2.9</span><span>Timer: Introduction, Timer vs Counter, SFRs, Delay Calculation</span></a>
+<a href="u2-10.html" class="side-link" data-id="2-10"><span class="num">2.10</span><span>Basics of Serial Communication</span></a>
+<a href="u2-11.html" class="side-link" data-id="2-11"><span class="num">2.11</span><span>USART Operation and SFRs</span></a>
+<a href="u2-12.html" class="side-link" data-id="2-12"><span class="num">2.12</span><span>I2C and SPI: Specifications, Bus Signals, Master-Slave, SFRs</span></a>
+</div>
+<div class="unit-group">
+<a href="unit3.html" class="unit-title" style="text-decoration:none">Unit III — AVR Programming in C (ATmega16) <span>Open →</span></a>
+<a href="u3-01.html" class="side-link" data-id="3-01"><span class="num">3.1</span><span>Basic Structure of AVR C Program</span></a>
+<a href="u3-02.html" class="side-link" data-id="3-02"><span class="num">3.2</span><span>Concept of IDE</span></a>
+<a href="u3-03.html" class="side-link" data-id="3-03"><span class="num">3.3</span><span>Data Types, Operators, Library Files</span></a>
+<a href="u3-04.html" class="side-link" data-id="3-04"><span class="num">3.4</span><span>Delay Functions and Bitwise Operation Syntax</span></a>
+<a href="u3-05.html" class="side-link active" data-id="3-05"><span class="num">3.5</span><span>Simple C Programs: Data Transfer, Arithmetic, Decision, Conversion</span></a>
+<a href="u3-06.html" class="side-link" data-id="3-06"><span class="num">3.6</span><span>Programming Timers 0, 1 and 2</span></a>
+<a href="u3-07.html" class="side-link" data-id="3-07"><span class="num">3.7</span><span>Serial Port Programming (USART)</span></a>
+<a href="u3-08.html" class="side-link" data-id="3-08"><span class="num">3.8</span><span>Programming I2C</span></a>
+<a href="u3-09.html" class="side-link" data-id="3-09"><span class="num">3.9</span><span>Programming SPI</span></a>
+</div>
+<div class="unit-group">
+<a href="unit4.html" class="unit-title" style="text-decoration:none">Unit IV — Interfacing & Applications (ATmega16) <span>Open →</span></a>
+<a href="u4-01.html" class="side-link" data-id="4-01"><span class="num">4.1</span><span>LED Interfacing</span></a>
+<a href="u4-02.html" class="side-link" data-id="4-02"><span class="num">4.2</span><span>Push Button Interfacing</span></a>
+<a href="u4-03.html" class="side-link" data-id="4-03"><span class="num">4.3</span><span>Buzzer Interfacing</span></a>
+<a href="u4-04.html" class="side-link" data-id="4-04"><span class="num">4.4</span><span>Seven Segment Display Interfacing</span></a>
+<a href="u4-05.html" class="side-link" data-id="4-05"><span class="num">4.5</span><span>Thumbwheel Switch Interfacing</span></a>
+<a href="u4-06.html" class="side-link" data-id="4-06"><span class="num">4.6</span><span>DC Motor Interfacing</span></a>
+<a href="u4-07.html" class="side-link" data-id="4-07"><span class="num">4.7</span><span>Stepper Motor Interfacing</span></a>
+<a href="u4-08.html" class="side-link" data-id="4-08"><span class="num">4.8</span><span>Relay Interfacing</span></a>
+<a href="u4-09.html" class="side-link" data-id="4-09"><span class="num">4.9</span><span>16×2 LCD Interfacing</span></a>
+<a href="u4-10.html" class="side-link" data-id="4-10"><span class="num">4.10</span><span>DAC Interfacing (Waveform Generation)</span></a>
+<a href="u4-11.html" class="side-link" data-id="4-11"><span class="num">4.11</span><span>Case Study: Traffic Light Controller</span></a>
+<a href="u4-12.html" class="side-link" data-id="4-12"><span class="num">4.12</span><span>Case Study: Single Digit Event Counter (Opto + SSD)</span></a>
+<a href="u4-13.html" class="side-link" data-id="4-13"><span class="num">4.13</span><span>Case Study: Real Time Clock (DS1307)</span></a>
+<a href="u4-14.html" class="side-link" data-id="4-14"><span class="num">4.14</span><span>Case Study: Temperature Monitoring (LM35)</span></a>
+<a href="u4-15.html" class="side-link" data-id="4-15"><span class="num">4.15</span><span>Case Study: Smartphone Controlled (HC-05 Bluetooth)</span></a>
+</div>
+<div style="margin-top:14px;padding:12px;background:var(--bg);border-radius:12px;font-size:12.5px"><b>📚 Books</b><ul style="margin:8px 0;padding-left:18px"><li>Mazidi et al. (PHI)</li><li>Raj Kamal (Pearson)</li><li>K. V. Shibu (TMH)</li><li>Gadre (McGraw Hill)</li><li>Vahid & Givargis</li></ul></div></aside>
+  <main class="main">
+    <div class="breadcrumb"><a href="index.html">Home</a> › <a href="unit3.html">Unit 3</a> › Topic 3.5</div>
+    <div class="card">
+      <h2 class="page-title">3.5 Simple C Programs: Data Transfer, Arithmetic, Decision Making & Code Conversion</h2>
+      <p class="subtitle">Unit III — AVR Programming in C (ATmega16)</p>
+      <div class="meta-grid"><div class="meta-box"><b>DSC-18</b><span>BSES363T • 2 Credits</span></div><div class="meta-box"><b>ATmega16</b><span>40-pin AVR MCU</span></div><div class="meta-box"><b>3.5</b><span>Topic Number</span></div><div class="meta-box"><b>Sem VI</b><span>CIE 30 / ESE 50</span></div></div>
+<div class="tabs"><button class="tab-btn active" id="detailBtn">📖 Detailed Notes (Full Text)</button><button class="tab-btn" id="briefBtn">⚡ Brief Summary</button></div>
+<div id="detailBox"><p>The first laboratory programs on ATmega16 demonstrate the basic building blocks of embedded C: <b>data transfer</b>, <b>arithmetic operations</b>, <b>decision making (branching)</b> and <b>code conversion</b>. Even though these are simple operations, on a microcontroller they always involve real hardware — reading switches or ADC values, performing computations within 8/16-bit integer limits, making decisions that drive LEDs, buzzers or displays, and converting between number systems or sensor codes and display codes. Writing these programs complete with proper register initialisation builds the foundation for all later interfacing and case-study work.</p>
+<p><b>1. Data transfer programs</b> move bytes between registers, SRAM variables, I/O ports, Flash (PROGMEM) and EEPROM. In C a simple assignment such as <code>uint8_t x = PINA;</code> reads the physical PORTA pins into an SRAM variable; <code>PORTB = x;</code> writes it out; <code>uint8_t y = pgm_read_byte(&amp;table[i]);</code> copies a constant from Flash (Harvard requires the special LPM instruction); and <code>eeprom_write_byte((uint8_t*)0x10, x);</code> / <code>eeprom_read_byte((uint8_t*)0x10)</code> transfers a byte to/from non-volatile EEPROM (survives power-off). Block/array transfer uses a <code>for</code> loop with <code>uint8_t</code> index to keep code small. A classic exercise copies the lower nibble of PINC (thumbwheel BCD) to PORTB to drive a seven-segment display, or transfers a sequence of bytes from a PROGMEM message table to the USART for display on a PC terminal.</p>
+<p><b>2. Arithmetic operations</b> include addition, subtraction, multiplication, division and modulo on 8-bit and 16-bit unsigned/signed integers. Students must remember that <code>int</code> is 16-bit in avr-gcc and 8-bit operations are promoted to 16-bit before arithmetic, so results assigned back to <code>uint8_t</code> wrap modulo 256. Multiplication and especially division/modulo are software routines on ATmega16 (its hardware multiplier handles 8×8 → 16 only), so embedded programs replace division by non-power-of-two constants with shifts where possible and avoid <code>float</code>. Typical laboratory examples: add two 8-bit numbers from PORTB and PORTC and display the 9-bit result on two LEDs plus PORTD; compute the average of 8 ADC samples using <code>sum &gt;&gt; 3</code> (division by 8 via right shift); scale a 10-bit ADC reading to temperature with integer arithmetic <code>temp_x100 = (uint16_t)((uint32_t)adc * 488UL) / 100UL;</code> (because 5 V/1024 ≈ 4.88 mV and LM35 gives 10 mV/°C); and compute PWM duty cycle percentage as an integer.</p>
+<figure class="img-card"><img class="responsive" src="images/c-programs.jpg" alt="Simple C Programs: Data Transfer, Arithmetic, Decision Making & Code Conversion"><figcaption class="img-caption">Simple C programs: data transfer, arithmetic, decision making</figcaption></figure>
+<p><b>3. Decision making and branching</b> uses <code>if</code>, <code>if–else</code>, <code>else if</code> chains, <code>switch–case</code> and the ternary <code>?:</code> operator, together with relational/logical operators, to implement control logic. Examples: if temperature (from LM35 via ADC) exceeds 30 °C turn on a fan (PORTD bit) and buzzer, else turn both off; a <code>switch(bcd_digit)</code> that selects the appropriate seven-segment code for digits 0–9; a traffic-light state machine implemented with <code>switch(state)</code>; and threshold comparisons for an opto-interrupter event counter. Because ATmega16 has limited SRAM and no OS, decision logic is normally embedded directly in the <code>while(1)</code> loop or in a state variable advanced periodically by a timer interrupt. Care must be taken with unsigned comparisons and with bitwise test precedence — always write <code>if ((PIND &amp; (1&lt;&lt;PD2)) == 0)</code> to test an active-low button.</p>
+<figure class="img-card"><img class="responsive" src="images/c-structure.png" alt="Simple C Programs: Data Transfer, Arithmetic, Decision Making & Code Conversion"><figcaption class="img-caption">C code for data transfer and code conversion on ATmega16</figcaption></figure>
+<p><b>4. Code conversion programs</b> translate data from one representation to another: <b>BCD to seven-segment code</b> (lookup table <code>{0x3F,0x06,0x5B,0x4F,0x66,0x6D,0x7D,0x07,0x7F,0x6F}</code> for common-anode or inverted for common-cathode), <b>binary to BCD</b> (double-dabble algorithm: repeatedly shift and add 3 to any nibble &gt; 4), <b>BCD to binary</b> (<code>bin = (tens * 10) + units</code> when reading two thumbwheel wheels), <b>ASCII to hexadecimal / decimal</b> (subtract 0x30 for '0'–'9', subtract 0x37 for 'A'–'F'), <b>hexadecimal to ASCII</b> (add 0x30 if &lt; 10 else add 0x37) for printing on UART/LCD, and <b>ADC counts to engineering units</b> (voltage = count × VREF/1024, temperature = voltage × 100 for LM35). BCD conversion is particularly relevant to the thumbwheel switch and seven-segment display interfacing in Unit IV.</p>
+<p>The programs below are complete, compilable ATmega16 examples covering all four categories. They use <code>&lt;avr/io.h&gt;</code>, <code>PROGMEM</code> lookup tables and integer arithmetic, and follow the structure of initialisation followed by an infinite loop. Students should be able to trace each program line by line and predict the port outputs for given inputs — a common viva and examination exercise.</p>
+<h4>💻 1. Data transfer: PINC (BCD thumbwheel) → PORTB, with EEPROM storage</h4><div class="code-wrap"><div class="code-head"><span>C — ATmega16 (AVR-GCC / Microchip Studio)</span><button class="copy-btn">Copy</button></div><pre><code>#define F_CPU 16000000UL
+#include &lt;avr/io.h&gt;
+#include &lt;util/delay.h&gt;
+#include &lt;avr/eeprom.h&gt;
+
+int main(void)
+{
+    DDRB = 0xFF;            // PORTB output (SSD / LEDs)
+    DDRC = 0x00;            // PORTC input
+    PORTC = 0x0F;           // pull-ups on PC0-PC3
+    uint8_t bcd, saved;
+
+    while (1)
+    {
+        bcd = PINC &amp; 0x0F;                       // read 4-bit BCD from pins
+        PORTB = bcd;                             // transfer to output port
+        if (bcd &lt;= 9)
+            eeprom_write_byte((uint8_t *)0x10, bcd); // store in EEPROM
+        _delay_ms(200);
+        saved = eeprom_read_byte((uint8_t *)0x10);   // read back
+        if (saved == bcd) PORTD |= (1 &lt;&lt; PD0);       // indicate OK
+    }
+}</code></pre></div>
+<h4>💻 2 & 3. Arithmetic + decision: average 8 ADC samples, fan/buzzer if > 30 °C</h4><div class="code-wrap"><div class="code-head"><span>C — ATmega16 (AVR-GCC / Microchip Studio)</span><button class="copy-btn">Copy</button></div><pre><code>#define F_CPU 16000000UL
+#include &lt;avr/io.h&gt;
+#include &lt;stdint.h&gt;
+
+int main(void)
+{
+    DDRD |= (1 &lt;&lt; PD4) | (1 &lt;&lt; PD5);   // PD4 = fan, PD5 = buzzer
+    ADMUX  = (1 &lt;&lt; REFS0);             // AVCC reference, channel ADC0 (PA0)
+    ADCSRA = (1 &lt;&lt; ADEN) | (1 &lt;&lt; ADPS2) | (1 &lt;&lt; ADPS1); // prescaler 64
+
+    while (1)
+    {
+        uint16_t sum = 0;
+        uint8_t i;
+        for (i = 0; i &lt; 8; i++)
+        {
+            ADCSRA |= (1 &lt;&lt; ADSC);              // start conversion
+            while (ADCSRA &amp; (1 &lt;&lt; ADSC));       // wait for completion
+            sum += ADC;                         // 10-bit result 0..1023
+        }
+        uint16_t avg = sum &gt;&gt; 3;                // divide by 8 (shift)
+        uint16_t temp_x100 = (uint16_t)((uint32_t)avg * 488UL / 100UL);
+        // LM35: 10 mV/°C, ADC LSB = 5000/1024 ≈ 4.88 mV =&gt; °C×100
+        if (temp_x100 &gt; 3000)                   // decision: &gt; 30.00 °C
+        {
+            PORTD |= (1 &lt;&lt; PD4);                // fan ON
+            PORTD |= (1 &lt;&lt; PD5);                // buzzer ON
+        }
+        else if (temp_x100 &gt; 2500)              // 25..30 °C
+        {
+            PORTD |= (1 &lt;&lt; PD4);                // fan ON, buzzer OFF
+            PORTD &amp;= ~(1 &lt;&lt; PD5);
+        }
+        else
+        {
+            PORTD &amp;= ~((1 &lt;&lt; PD4) | (1 &lt;&lt; PD5)); // both OFF
+        }
+    }
+}</code></pre></div>
+<h4>💻 4. Code conversion: BCD thumbwheel → seven-segment display & hex ASCII</h4><div class="code-wrap"><div class="code-head"><span>C — ATmega16 (AVR-GCC / Microchip Studio)</span><button class="copy-btn">Copy</button></div><pre><code>#define F_CPU 16000000UL
+#include &lt;avr/io.h&gt;
+#include &lt;avr/pgmspace.h&gt;
+
+const uint8_t seg7[] PROGMEM = {0x3F,0x06,0x5B,0x4F,0x66,0x6D,0x7D,0x07,0x7F,0x6F};
+
+char hex_to_ascii(uint8_t n)
+{
+    return (n &lt; 10) ? (char)(n + 0x30) : (char)(n + 0x37);
+}
+
+uint8_t bcd_to_binary(uint8_t tens, uint8_t units)
+{
+    return (uint8_t)(tens * 10 + units);
+}
+
+int main(void)
+{
+    DDRB = 0xFF; DDRC = 0x00; PORTC = 0xFF; // PC0-PC7 pull-up inputs
+    uint8_t bcd, digit;
+    while (1)
+    {
+        bcd = PINC &amp; 0x0F;                  // thumbwheel digit 0-9
+        if (bcd &lt;= 9)
+        {
+            digit = pgm_read_byte(&amp;seg7[bcd]);  // BCD → 7-seg code (Flash)
+            PORTB = digit;                      // common-cathode SSD on PB
+            char ch = hex_to_ascii(bcd);        // hex nibble → ASCII
+            PORTD = (uint8_t)ch;                // send ASCII to UART/port
+        }
+    }
+}</code></pre></div>
+<div class="keypoints"><h4>⭐ Exam Key Points</h4><ul><li>Data transfer: PORT ↔ SRAM ↔ Flash (<code>pgm_read_byte</code>) ↔ EEPROM (<code>eeprom_read/write_byte</code>).</li><li>Arithmetic: use integer scaling; <code>sum &gt;&gt; 3</code> = /8; LM35 °C×100 = ADC×488/100 (at AVCC 5 V).</li><li>Decision: if/else, switch–case; test buttons with <code>(PIND &amp; mask) == 0</code> for active-low.</li><li>Code conversion: BCD→SSD table, BCD→binary = tens×10+units, hex→ASCII = +0x30 or +0x37.</li><li>Keep all variables uint8_t/uint16_t to conserve 1 KB SRAM and avoid float.</li></ul></div></div>
+<div id="briefBox" class="brief-box" style="display:none"><h4>⚡ Brief Summary</h4><p><b>Four program categories on ATmega16:</b> (1) <b>Data transfer</b>: PORT↔SRAM↔Flash(PROGMEM via pgm_read_byte)↔EEPROM(eeprom_read/write_byte); e.g. copy thumbwheel BCD from PINC to PORTB/SSD. (2) <b>Arithmetic</b>: +, −, ×, /, % on uint8_t/uint16_t; watch 8-bit wrap-around; use shifts for /2ⁿ and integer scaling for ADC→LM35 temperature (adc×488/100 = °C×100). (3) <b>Decision making</b>: if/else, switch–case, ternary for threshold alarms (fan ON if temp &gt; 30 °C), digit decoding, traffic state machines; parenthesise bitwise tests. (4) <b>Code conversion</b>: BCD→SSD lookup table {0x3F,0x06,...,0x6F}, BCD↔binary (double-dabble; tens×10+units), ASCII↔hex, ADC counts→volts/°C.</p></div>
+<h3 class="sec">✅ Self-Check MCQs</h3>
+<div class="mcq" data-correct="1"><p>Which function reads a constant byte stored in Flash (PROGMEM) on ATmega16?</p><span class="opt" data-val="0">A. eeprom_read_byte()</span><span class="opt" data-val="1">B. pgm_read_byte()</span><span class="opt" data-val="2">C. PIND</span><span class="opt" data-val="3">D. _delay_ms()</span><div class="mcq-feedback"></div><div style="font-size:12px;color:var(--muted)">Harvard architecture requires LPM, exposed in C as pgm_read_byte().</div></div>
+<div class="mcq" data-correct="1"><p>The seven-segment code for digit 0 (common cathode, a–g = PB0–PB6) is:</p><span class="opt" data-val="0">A. 0x06</span><span class="opt" data-val="1">B. 0x3F</span><span class="opt" data-val="2">C. 0x7F</span><span class="opt" data-val="3">D. 0x4F</span><div class="mcq-feedback"></div><div style="font-size:12px;color:var(--muted)">Segments a–f ON, g OFF = 0b00111111 = 0x3F.</div></div>
+<div class="mcq" data-correct="2"><p>Converting hex value 0x0A to ASCII gives:</p><span class="opt" data-val="0">A. 0x0A</span><span class="opt" data-val="1">B. 0x30</span><span class="opt" data-val="2">C. 0x41</span><span class="opt" data-val="3">D. 0x37</span><div class="mcq-feedback"></div><div style="font-size:12px;color:var(--muted)">For n ≥ 10, ASCII = n + 0x37 = 0x0A + 0x37 = 0x41 = 'A'.</div></div>
+<label class="check-done"><input type="checkbox" id="markDone"> <span><b>Mark this topic as completed</b> — your progress is saved in this browser.</span></label>
+<div class="nav-prev-next"><a class="nav-card" href="u3-04.html"><small>← Previous</small><b>3.4 Delay Functions and Bitwise Operation Syntax</b></a><a class="nav-card" href="u3-06.html" style="text-align:right"><small>Next →</small><b>3.6 Programming Timers 0, 1 and 2</b></a></div>
+    </div>
+    <div class="footer">
+      <b>Embedded System Design — Detailed Notes (ATmega16)</b> • For students of NEP 2.0 New Arts, Commerce and Science College, Ahmednagar (Autonomous) only • B.Sc. Electronic Science Sem VI (DSC-18 BSES363T)<br>
+      <a href="index.html">← Back to Home / Index</a> • Made for classroom learning • Images: educational use
+    </div>
+  </main>
+</div>
+<button id="toTop" title="Back to top">↑</button>
+<script>// Interactive Notes - Embedded System Design
+document.addEventListener('DOMContentLoaded', function(){
+  // Dark mode
+  var themeBtn = document.getElementById('themeBtn');
+  var saved = localStorage.getItem('esd-theme');
+  if(saved==='dark'){ document.documentElement.setAttribute('data-theme','dark'); if(themeBtn) themeBtn.textContent='☀️'; }
+  if(themeBtn){ themeBtn.addEventListener('click', function(){
+    var cur = document.documentElement.getAttribute('data-theme');
+    if(cur==='dark'){ document.documentElement.removeAttribute('data-theme'); localStorage.setItem('esd-theme','light'); themeBtn.textContent='🌙'; }
+    else{ document.documentElement.setAttribute('data-theme','dark'); localStorage.setItem('esd-theme','dark'); themeBtn.textContent='☀️'; }
+  });}
+  // Sidebar toggle
+  var ham = document.getElementById('hamburger');
+  var side = document.getElementById('sidebar');
+  if(ham && side){ ham.addEventListener('click', function(){ side.classList.toggle('open'); }); }
+  // Search filter
+  var search = document.getElementById('searchBox');
+  if(search){ search.addEventListener('input', function(){
+    var q = search.value.toLowerCase();
+    document.querySelectorAll('.side-link').forEach(function(el){
+      el.style.display = el.textContent.toLowerCase().includes(q) ? 'flex' : 'none';
+    });
+    document.querySelectorAll('.unit-group').forEach(function(g){
+      var any = false;
+      g.querySelectorAll('.side-link').forEach(function(el){ if(el.style.display!=='none') any=true; });
+      g.style.display = any ? 'block' : 'none';
+    });
+  });}
+  // Tabs Brief / Detailed
+  var briefBtn = document.getElementById('briefBtn');
+  var detailBtn = document.getElementById('detailBtn');
+  var briefBox = document.getElementById('briefBox');
+  var detailBox = document.getElementById('detailBox');
+  function showBrief(){ if(briefBox) briefBox.style.display='block'; if(detailBox) detailBox.style.display='none'; if(briefBtn) briefBtn.classList.add('active'); if(detailBtn) detailBtn.classList.remove('active'); }
+  function showDetail(){ if(briefBox) briefBox.style.display='none'; if(detailBox) detailBox.style.display='block'; if(detailBtn) detailBtn.classList.add('active'); if(briefBtn) briefBtn.classList.remove('active'); }
+  if(briefBtn) briefBtn.addEventListener('click', showBrief);
+  if(detailBtn) detailBtn.addEventListener('click', showDetail);
+  // Copy code
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var wrap = btn.closest('.code-wrap');
+      var code = wrap ? wrap.querySelector('code') : null;
+      if(code){ navigator.clipboard.writeText(code.innerText).then(function(){ btn.textContent='Copied ✓'; setTimeout(function(){btn.textContent='Copy';},1500); }); }
+    });
+  });
+  // MCQ
+  document.querySelectorAll('.mcq').forEach(function(mcq){
+    var correct = mcq.getAttribute('data-correct');
+    var fb = mcq.querySelector('.mcq-feedback');
+    mcq.querySelectorAll('.opt').forEach(function(opt){
+      opt.addEventListener('click', function(){
+        mcq.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('correct','wrong'); });
+        if(opt.getAttribute('data-val')===correct){ opt.classList.add('correct'); if(fb){ fb.textContent='✓ Correct! Well done.'; fb.style.color='#16a34a'; } }
+        else{ opt.classList.add('wrong'); if(fb){ fb.textContent='✗ Not correct. Try again — see Detailed Notes above.'; fb.style.color='#dc2626'; } }
+      });
+    });
+  });
+  // Mark complete + progress
+  var doneKey = 'esd-done-';
+  var pageId = document.body.getAttribute('data-page');
+  var check = document.getElementById('markDone');
+  function refreshDone(){
+    var total = document.querySelectorAll('.side-link').length;
+    var done = 0;
+    document.querySelectorAll('.side-link').forEach(function(el){
+      var id = el.getAttribute('data-id');
+      if(id && localStorage.getItem(doneKey+id)==='1'){ el.classList.add('done'); done++; }
+    });
+    var fill = document.getElementById('progressFill');
+    var txt = document.getElementById('progressText');
+    if(fill && total>0){ var pct = Math.round(done/total*100); fill.style.width = pct+'%'; if(txt) txt.textContent = done+' / '+total+' topics completed ('+pct+'%)'; }
+    if(check && pageId){ check.checked = localStorage.getItem(doneKey+pageId)==='1'; }
+  }
+  if(check && pageId){ check.addEventListener('change', function(){ localStorage.setItem(doneKey+pageId, check.checked?'1':'0'); refreshDone(); }); }
+  refreshDone();
+  // Back to top
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){ if(toTop){ toTop.style.display = window.scrollY>400 ? 'block':'none'; } });
+  if(toTop){ toTop.addEventListener('click', function(){ window.scrollTo({top:0,behavior:'smooth'}); }); }
+  // Print
+  var printBtn = document.getElementById('printBtn');
+  if(printBtn){ printBtn.addEventListener('click', function(){ window.print(); }); }
+});
+</script>
+</body>
+</html>

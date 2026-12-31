@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2.9 Timer: Introduction, Timer vs Counter, SFRs, Delay Calculation | Embedded System Design — B.Sc. Electronic Science Sem VI</title>
+<meta name="description" content="Detailed notes for Embedded System Design (DSC-18 BSES363T) — NEP 2.0 New Arts, Commerce and Science College, Ahmednagar (Autonomous)">
+<style>/* Embedded System Design - Interactive Notes Theme */
+:root{
+  --navy:#0f2a44; --navy2:#14365e; --saffron:#f59e0b; --saffron2:#ff9933;
+  --teal:#0d9488; --bg:#f4f6fb; --card:#ffffff; --text:#1e293b; --muted:#64748b;
+  --border:#e2e8f0; --code-bg:#0f172a; --code-text:#e2e8f0;
+  --green:#16a34a; --red:#dc2626; --blue:#2563eb;
+  --radius:14px; --shadow:0 4px 24px rgba(15,42,68,.08);
+}
+[data-theme="dark"]{
+  --bg:#0b1220; --card:#111c30; --text:#e2e8f0; --muted:#94a3b8;
+  --border:#1e3a5f; --code-bg:#020617; --shadow:0 4px 24px rgba(0,0,0,.4);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+/* Top header */
+.topbar{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:14px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.2)}
+.topbar .logo{width:48px;height:48px;background:var(--saffron);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0}
+.topbar h1{font-size:15px;margin:0;line-height:1.3}
+.topbar p{margin:2px 0 0;font-size:12px;opacity:.85}
+.topbar .spacer{flex:1}
+.icon-btn{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:10px;padding:8px 12px;cursor:pointer;font-size:16px}
+.icon-btn:hover{background:rgba(255,255,255,.25)}
+.hamburger{display:none}
+/* Layout */
+.layout{display:flex;max-width:1400px;margin:0 auto;min-height:calc(100vh - 76px)}
+.sidebar{width:300px;flex-shrink:0;background:var(--card);border-right:1px solid var(--border);padding:16px;position:sticky;top:76px;height:calc(100vh - 76px);overflow-y:auto}
+.sidebar h3{margin:8px 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.search-box{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--text);margin-bottom:12px}
+.unit-group{margin-bottom:14px}
+.unit-title{background:var(--navy);color:#fff;padding:9px 12px;border-radius:10px;font-weight:700;font-size:13px;display:flex;justify-content:space-between;align-items:center}
+.unit-title span{background:var(--saffron);color:#111;font-size:11px;padding:2px 8px;border-radius:20px}
+.side-link{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border-radius:10px;color:var(--text);font-size:13.5px;border:1px solid transparent}
+.side-link:hover{background:var(--bg);text-decoration:none}
+.side-link.active{background:#fff7ed;border-color:#fed7aa;color:#9a3412;font-weight:700}
+[data-theme="dark"] .side-link.active{background:#1e293b;color:#fdba74;border-color:#334155}
+.side-link .num{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:1px 7px;font-size:11px;flex-shrink:0;margin-top:1px}
+.side-link.done .num{background:var(--green);color:#fff;border-color:var(--green)}
+.progress-wrap{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:14px}
+.progress-bar{height:10px;background:var(--border);border-radius:20px;overflow:hidden;margin-top:8px}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--green));width:0%;transition:width .4s}
+.main{flex:1;padding:22px 26px;min-width:0}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin-bottom:18px}
+.breadcrumb{font-size:12.5px;color:var(--muted);margin-bottom:10px}
+.breadcrumb a{color:var(--teal);font-weight:600}
+h2.page-title{margin:0 0 6px;font-size:26px;color:var(--navy)}
+[data-theme="dark"] h2.page-title{color:#fff}
+.subtitle{color:var(--muted);margin:0 0 14px}
+.meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.meta-box{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:12px;text-align:center}
+.meta-box b{display:block;font-size:18px;color:var(--navy)}
+[data-theme="dark"] .meta-box b{color:#fff}
+.meta-box span{font-size:12px;color:var(--muted)}
+/* Tabs */
+.tabs{display:flex;gap:8px;margin:16px 0;flex-wrap:wrap}
+.tab-btn{padding:10px 18px;border-radius:30px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;font-weight:700}
+.tab-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.brief-box{background:#fffbeb;border:1px solid #fde68a;border-left:6px solid var(--saffron);border-radius:12px;padding:16px}
+[data-theme="dark"] .brief-box{background:#1c1917;border-color:#78350f}
+.brief-box h4{margin:0 0 8px;color:#92400e}
+[data-theme="dark"] .brief-box h4{color:#fbbf24}
+h3.sec{color:var(--navy);border-bottom:3px solid var(--saffron);padding-bottom:6px;margin:22px 0 12px}
+[data-theme="dark"] h3.sec{color:#fff}
+h4.sub{color:var(--teal);margin:16px 0 8px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14px}
+th{background:var(--navy);color:#fff;padding:10px;text-align:left}
+td{padding:9px 10px;border:1px solid var(--border)}
+tr:nth-child(even) td{background:var(--bg)}
+/* Code */
+.code-wrap{position:relative;margin:12px 0}
+.code-head{display:flex;justify-content:space-between;align-items:center;background:#1e293b;color:#fff;padding:8px 12px;border-radius:10px 10px 0 0;font-size:12px}
+.copy-btn{background:var(--saffron);border:none;color:#111;padding:5px 12px;border-radius:8px;cursor:pointer;font-weight:700;font-size:12px}
+pre{background:var(--code-bg);color:var(--code-text);padding:16px;border-radius:0 0 10px 10px;overflow-x:auto;font-size:13px;line-height:1.6;margin:0}
+code{font-family:Consolas,'Courier New',monospace}
+.inline-code{background:var(--bg);border:1px solid var(--border);padding:2px 7px;border-radius:6px;font-size:13px}
+/* Diagrams - CSS block diagrams */
+.diagram{background:linear-gradient(180deg,#f8fafc,#eff6ff);border:2px dashed #93c5fd;border-radius:16px;padding:20px;margin:16px 0;text-align:center}
+[data-theme="dark"] .diagram{background:#0f172a;border-color:#334155}
+.diagram-title{font-weight:800;color:var(--navy);margin-bottom:14px}
+[data-theme="dark"] .diagram-title{color:#fff}
+.d-row{display:flex;gap:12px;justify-content:center;align-items:stretch;flex-wrap:wrap}
+.d-col{display:flex;flex-direction:column;gap:12px;align-items:center}
+.d-box{background:#fff;border:2px solid var(--navy);border-radius:12px;padding:12px 14px;min-width:130px;flex:1;max-width:220px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+[data-theme="dark"] .d-box{background:#1e293b;color:#fff}
+.d-box b{display:block;font-size:14px}
+.d-box span{font-size:12px;color:var(--muted)}
+.d-box.cpu{background:var(--navy);color:#fff;border-color:var(--navy)}
+.d-box.cpu span{color:#bfdbfe}
+.d-box.mem{background:#fef3c7;border-color:#d97706}
+.d-box.io{background:#dcfce7;border-color:#16a34a}
+.d-box.peri{background:#e0e7ff;border-color:#4f46e5}
+.d-arrow{font-size:22px;color:var(--navy);align-self:center;font-weight:900}
+.d-arrow-v{font-size:20px;color:var(--navy);line-height:1}
+.d-note{font-size:12px;color:var(--muted);margin-top:10px}
+.bus-line{height:4px;background:var(--navy);border-radius:4px;margin:10px 0;position:relative}
+.bus-line::after{content:'BUS';position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:var(--saffron);color:#111;font-size:10px;font-weight:800;padding:1px 8px;border-radius:10px}
+.pin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:10px}
+.pin{background:#fff;border:1px solid var(--border);border-radius:10px;padding:8px;font-size:12px}
+[data-theme="dark"] .pin{background:#1e293b}
+.pin b{color:var(--navy)}
+[data-theme="dark"] .pin b{color:#fbbf24}
+img.responsive{max-width:100%;height:auto;max-height:420px;object-fit:contain;border-radius:12px;border:1px solid var(--border);display:block;margin:12px auto}
+.img-caption{text-align:center;font-size:12.5px;color:var(--muted);margin-top:-6px}
+.img-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.img-card{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:10px;margin:18px 0}
+.img-card img{width:100%;height:auto;max-height:380px;object-fit:contain;border-radius:8px;display:block;margin:0 auto}
+.img-card p{font-size:12.5px;margin:8px 0 0;text-align:center;color:var(--muted)}
+/* MCQ */
+.mcq{border:1px solid var(--border);border-radius:12px;padding:14px;margin:12px 0;background:var(--bg)}
+.mcq p{margin:0 0 10px;font-weight:700}
+.opt{display:block;padding:8px 12px;border:1px solid var(--border);border-radius:10px;margin:6px 0;cursor:pointer;background:var(--card)}
+.opt:hover{border-color:var(--teal)}
+.opt.correct{background:#dcfce7;border-color:var(--green);color:#14532d}
+.opt.wrong{background:#fee2e2;border-color:var(--red);color:#7f1d1d}
+.mcq-feedback{font-size:13px;margin-top:8px;font-weight:700}
+.keypoints{background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:16px}
+[data-theme="dark"] .keypoints{background:#052e16;border-color:#065f46}
+.assignment{background:#fdf2f8;border:1px solid #fbcfe8;border-radius:12px;padding:18px}
+[data-theme="dark"] .assignment{background:#1e1b2e;border-color:#4c1d95}
+.assignment h3{margin-top:0;color:#9d174d}
+[data-theme="dark"] .assignment h3{color:#f9a8d4}
+.assignment ol li{margin:8px 0}
+.btn{display:inline-block;padding:10px 18px;border-radius:10px;font-weight:700;cursor:pointer;border:none;font-size:14px}
+.btn-primary{background:var(--navy);color:#fff}
+.btn-saffron{background:var(--saffron);color:#111}
+.btn-outline{background:transparent;border:2px solid var(--navy);color:var(--navy)}
+[data-theme="dark"] .btn-outline{border-color:#fff;color:#fff}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.nav-prev-next{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.nav-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px}
+.nav-card:hover{border-color:var(--saffron);text-decoration:none}
+.nav-card small{color:var(--muted);display:block}
+.nav-card b{color:var(--navy)}
+[data-theme="dark"] .nav-card b{color:#fff}
+.footer{background:var(--navy);color:#fff;text-align:center;padding:22px;margin-top:30px;font-size:13px}
+.footer a{color:#fbbf24}
+.toc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.toc-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;box-shadow:var(--shadow)}
+.toc-card h4{margin:0 0 8px;color:var(--navy)}
+[data-theme="dark"] .toc-card h4{color:#fff}
+.toc-card ul{margin:8px 0;padding-left:18px;font-size:13.5px}
+.toc-card li{margin:4px 0}
+.badge{display:inline-block;background:var(--saffron);color:#111;font-size:11px;font-weight:800;padding:3px 10px;border-radius:20px}
+.badge-teal{background:var(--teal);color:#fff}
+.badge-navy{background:var(--navy);color:#fff}
+#toTop{position:fixed;right:18px;bottom:18px;width:48px;height:48px;border-radius:50%;background:var(--saffron);border:none;font-size:20px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);display:none;z-index:99}
+.check-done{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:10px 12px;margin-top:12px;cursor:pointer;font-size:14px}
+@media(max-width:900px){
+  .sidebar{position:fixed;left:0;top:0;height:100vh;z-index:200;transform:translateX(-100%);transition:transform .3s;box-shadow:4px 0 20px rgba(0,0,0,.2)}
+  .sidebar.open{transform:translateX(0)}
+  .hamburger{display:block}
+  .main{padding:16px}
+  .nav-prev-next{grid-template-columns:1fr}
+  .topbar h1{font-size:13px}
+}
+@media print{
+  .sidebar,.topbar .icon-btn,.tabs,.btn-row,#toTop{display:none!important}
+  .main{padding:0}
+  .card{box-shadow:none;border:none}
+}
+</style>
+</head>
+<body data-page="2-09">
+<header class="topbar">
+  <button class="icon-btn hamburger" id="hamburger" aria-label="Menu">☰</button>
+  <div class="logo">🔌</div>
+  <div>
+    <h1>Ahmednagar Jilha Maratha Vidya Prasarak Samaj's NEP 2.0 New Arts, Commerce and Science College, Ahmednagar (Autonomous)</h1>
+    <p>B.Sc. Electronic Science III (Major) • Embedded System Design • DSC-18 (BSES363T) • Semester VI • NEP 2.0 • ATmega16</p>
+  </div>
+  <div class="spacer"></div>
+  <button class="icon-btn" id="themeBtn" title="Dark / Light mode">🌙</button>
+  <button class="icon-btn" id="printBtn" title="Print notes">🖨️</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="progress-wrap"><b style="font-size:13px">📚 Your Progress</b><div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div><div id="progressText" style="font-size:12px;color:var(--muted);margin-top:6px">0 topics completed</div></div>
+<input class="search-box" id="searchBox" type="text" placeholder="🔍 Search topics...">
+<h3>📖 All Topics (45 Pages)</h3>
+<div class="unit-group">
+<a href="unit1.html" class="unit-title" style="text-decoration:none">Unit I — Introduction to Embedded System & Microcontroller <span>Open →</span></a>
+<a href="u1-01.html" class="side-link" data-id="1-01"><span class="num">1.1</span><span>Introduction to Embedded System</span></a>
+<a href="u1-02.html" class="side-link" data-id="1-02"><span class="num">1.2</span><span>Characteristics of Embedded Systems</span></a>
+<a href="u1-03.html" class="side-link" data-id="1-03"><span class="num">1.3</span><span>Elements of Embedded Systems</span></a>
+<a href="u1-04.html" class="side-link" data-id="1-04"><span class="num">1.4</span><span>Applications of Embedded Systems</span></a>
+<a href="u1-05.html" class="side-link" data-id="1-05"><span class="num">1.5</span><span>Embedded System Architecture</span></a>
+<a href="u1-06.html" class="side-link" data-id="1-06"><span class="num">1.6</span><span>Classification of Embedded Systems</span></a>
+<a href="u1-07.html" class="side-link" data-id="1-07"><span class="num">1.7</span><span>Challenges and Design Issues</span></a>
+<a href="u1-08.html" class="side-link" data-id="1-08"><span class="num">1.8</span><span>Microcontroller: Introduction, Classification, Applications & MCU vs MPU</span></a>
+<a href="u1-09.html" class="side-link" data-id="1-09"><span class="num">1.9</span><span>Embedded Processors, CISC vs RISC, Von Neumann vs Harvard</span></a>
+</div>
+<div class="unit-group">
+<a href="unit2.html" class="unit-title" style="text-decoration:none">Unit II — Architecture of AVR Microcontroller (ATmega16) <span>Open →</span></a>
+<a href="u2-01.html" class="side-link" data-id="2-01"><span class="num">2.1</span><span>Overview of AVR Family, Features, Classification</span></a>
+<a href="u2-02.html" class="side-link" data-id="2-02"><span class="num">2.2</span><span>AVR (ATmega16) Architecture</span></a>
+<a href="u2-03.html" class="side-link" data-id="2-03"><span class="num">2.3</span><span>General Purpose Registers in AVR</span></a>
+<a href="u2-04.html" class="side-link" data-id="2-04"><span class="num">2.4</span><span>Status Register (SREG)</span></a>
+<a href="u2-05.html" class="side-link" data-id="2-05"><span class="num">2.5</span><span>Program Counter</span></a>
+<a href="u2-06.html" class="side-link" data-id="2-06"><span class="num">2.6</span><span>Data Memory, Program ROM, EEPROM, Flash ROM</span></a>
+<a href="u2-07.html" class="side-link" data-id="2-07"><span class="num">2.7</span><span>ALU and I/O Ports</span></a>
+<a href="u2-08.html" class="side-link" data-id="2-08"><span class="num">2.8</span><span>Peripherals in AVR (ATmega16)</span></a>
+<a href="u2-09.html" class="side-link active" data-id="2-09"><span class="num">2.9</span><span>Timer: Introduction, Timer vs Counter, SFRs, Delay Calculation</span></a>
+<a href="u2-10.html" class="side-link" data-id="2-10"><span class="num">2.10</span><span>Basics of Serial Communication</span></a>
+<a href="u2-11.html" class="side-link" data-id="2-11"><span class="num">2.11</span><span>USART Operation and SFRs</span></a>
+<a href="u2-12.html" class="side-link" data-id="2-12"><span class="num">2.12</span><span>I2C and SPI: Specifications, Bus Signals, Master-Slave, SFRs</span></a>
+</div>
+<div class="unit-group">
+<a href="unit3.html" class="unit-title" style="text-decoration:none">Unit III — AVR Programming in C (ATmega16) <span>Open →</span></a>
+<a href="u3-01.html" class="side-link" data-id="3-01"><span class="num">3.1</span><span>Basic Structure of AVR C Program</span></a>
+<a href="u3-02.html" class="side-link" data-id="3-02"><span class="num">3.2</span><span>Concept of IDE</span></a>
+<a href="u3-03.html" class="side-link" data-id="3-03"><span class="num">3.3</span><span>Data Types, Operators, Library Files</span></a>
+<a href="u3-04.html" class="side-link" data-id="3-04"><span class="num">3.4</span><span>Delay Functions and Bitwise Operation Syntax</span></a>
+<a href="u3-05.html" class="side-link" data-id="3-05"><span class="num">3.5</span><span>Simple C Programs: Data Transfer, Arithmetic, Decision, Conversion</span></a>
+<a href="u3-06.html" class="side-link" data-id="3-06"><span class="num">3.6</span><span>Programming Timers 0, 1 and 2</span></a>
+<a href="u3-07.html" class="side-link" data-id="3-07"><span class="num">3.7</span><span>Serial Port Programming (USART)</span></a>
+<a href="u3-08.html" class="side-link" data-id="3-08"><span class="num">3.8</span><span>Programming I2C</span></a>
+<a href="u3-09.html" class="side-link" data-id="3-09"><span class="num">3.9</span><span>Programming SPI</span></a>
+</div>
+<div class="unit-group">
+<a href="unit4.html" class="unit-title" style="text-decoration:none">Unit IV — Interfacing & Applications (ATmega16) <span>Open →</span></a>
+<a href="u4-01.html" class="side-link" data-id="4-01"><span class="num">4.1</span><span>LED Interfacing</span></a>
+<a href="u4-02.html" class="side-link" data-id="4-02"><span class="num">4.2</span><span>Push Button Interfacing</span></a>
+<a href="u4-03.html" class="side-link" data-id="4-03"><span class="num">4.3</span><span>Buzzer Interfacing</span></a>
+<a href="u4-04.html" class="side-link" data-id="4-04"><span class="num">4.4</span><span>Seven Segment Display Interfacing</span></a>
+<a href="u4-05.html" class="side-link" data-id="4-05"><span class="num">4.5</span><span>Thumbwheel Switch Interfacing</span></a>
+<a href="u4-06.html" class="side-link" data-id="4-06"><span class="num">4.6</span><span>DC Motor Interfacing</span></a>
+<a href="u4-07.html" class="side-link" data-id="4-07"><span class="num">4.7</span><span>Stepper Motor Interfacing</span></a>
+<a href="u4-08.html" class="side-link" data-id="4-08"><span class="num">4.8</span><span>Relay Interfacing</span></a>
+<a href="u4-09.html" class="side-link" data-id="4-09"><span class="num">4.9</span><span>16×2 LCD Interfacing</span></a>
+<a href="u4-10.html" class="side-link" data-id="4-10"><span class="num">4.10</span><span>DAC Interfacing (Waveform Generation)</span></a>
+<a href="u4-11.html" class="side-link" data-id="4-11"><span class="num">4.11</span><span>Case Study: Traffic Light Controller</span></a>
+<a href="u4-12.html" class="side-link" data-id="4-12"><span class="num">4.12</span><span>Case Study: Single Digit Event Counter (Opto + SSD)</span></a>
+<a href="u4-13.html" class="side-link" data-id="4-13"><span class="num">4.13</span><span>Case Study: Real Time Clock (DS1307)</span></a>
+<a href="u4-14.html" class="side-link" data-id="4-14"><span class="num">4.14</span><span>Case Study: Temperature Monitoring (LM35)</span></a>
+<a href="u4-15.html" class="side-link" data-id="4-15"><span class="num">4.15</span><span>Case Study: Smartphone Controlled (HC-05 Bluetooth)</span></a>
+</div>
+<div style="margin-top:14px;padding:12px;background:var(--bg);border-radius:12px;font-size:12.5px"><b>📚 Books</b><ul style="margin:8px 0;padding-left:18px"><li>Mazidi et al. (PHI)</li><li>Raj Kamal (Pearson)</li><li>K. V. Shibu (TMH)</li><li>Gadre (McGraw Hill)</li><li>Vahid & Givargis</li></ul></div></aside>
+  <main class="main">
+    <div class="breadcrumb"><a href="index.html">Home</a> › <a href="unit2.html">Unit 2</a> › Topic 2.9</div>
+    <div class="card">
+      <h2 class="page-title">2.9 Timer: Introduction, Timer vs Counter, SFRs, Delay Calculation</h2>
+      <p class="subtitle">Unit II — Architecture of AVR Microcontroller (ATmega16)</p>
+      <div class="meta-grid"><div class="meta-box"><b>DSC-18</b><span>BSES363T • 2 Credits</span></div><div class="meta-box"><b>ATmega16</b><span>40-pin AVR MCU</span></div><div class="meta-box"><b>2.9</b><span>Topic Number</span></div><div class="meta-box"><b>Sem VI</b><span>CIE 30 / ESE 50</span></div></div>
+<div class="tabs"><button class="tab-btn active" id="detailBtn">📖 Detailed Notes (Full Text)</button><button class="tab-btn" id="briefBtn">⚡ Brief Summary</button></div>
+<div id="detailBox"><p>A <b>timer</b> is a hardware register inside a microcontroller that increments (or decrements) automatically in response to clock pulses. Because the clock frequency is known and stable, the value in the timer register represents elapsed time: for example, an 8-bit timer clocked at 1 MHz increments once every 1 µs and overflows from 255 to 0 every 256 µs. Timers let the processor generate accurate <b>delays</b>, measure <b>time intervals</b>, produce <b>PWM waveforms</b> for motor speed or LED brightness, trigger periodic <b>interrupts</b> (a 1 ms system tick), and schedule events without wasting CPU time in software delay loops. The ATmega16 provides three timer/counter modules: <b>Timer0 (8-bit)</b>, <b>Timer1 (16-bit)</b> and <b>Timer2 (8-bit)</b>.</p>
+<p>The essential difference between <b>timer mode</b> and <b>counter mode</b> lies in the source of the pulses. In <b>timer mode</b>, the timer is driven by the <b>internal system clock</b> (F_CPU, e.g. 16 MHz) optionally divided by a programmable <b>prescaler</b> (1, 8, 64, 256, 1024). In <b>counter mode</b>, the timer is driven by <b>external pulses</b> applied to a dedicated pin — <b>T0 (PB0)</b> for Timer0, <b>T1 (PD6)</b> for Timer1 and <b>T2 (PC6)</b> for Timer2 — and increments on the rising or falling edge selected by the control register. Thus a timer measures <i>time</i>, while a counter counts <i>external events</i> such as bottles passing an opto-interrupter, revolutions of a shaft, or key presses. The same hardware register (TCNTn) is used in both modes; only the clock select bits (CSn2:CSn0) differ. In counter mode, the external signal must be clean and its frequency must be less than half the CPU clock for reliable sampling; switch debouncing or Schmitt triggering is often needed.</p>
+<p>Each timer has a group of <b>Special Function Registers</b>. For <b>Timer0</b>: <code>TCNT0</code> (8-bit count value), <code>TCCR0</code> (Timer/Counter Control Register: WGM00/WGM01 select Normal, CTC or PWM mode; COM00/COM01 set output compare pin behaviour; CS02:CS00 select clock source/prescaler), <code>OCR0</code> (Output Compare Register — when TCNT0 equals OCR0, the OCF0 flag is set, OC0 pin may toggle/set/clear, and in CTC mode TCNT0 is cleared), and flags/bits in <code>TIMSK</code> (TOIE0 = Timer0 Overflow Interrupt Enable, OCIE0 = Compare Match Interrupt Enable) and <code>TIFR</code> (TOV0, OCF0 flags, cleared by writing 1). <b>Timer2</b> has analogous registers <code>TCNT2</code>, <code>TCCR2</code>, <code>OCR2</code>, with bits TOIE2/OCIE2 in TIMSK and TOV2/OCF2 in TIFR, plus an asynchronous clock option (AS2 in ASSR) for a 32.768 kHz crystal.</p>
+<figure class="img-card"><img class="responsive" src="images/timer-block.png" alt="Timer: Introduction, Timer vs Counter, SFRs, Delay Calculation"><figcaption class="img-caption">Timer/counter functional block diagram</figcaption></figure>
+<p><b>Timer1</b> is 16-bit, so each 16-bit register is split into high and low bytes that must be accessed carefully: <code>TCNT1H:TCNT1L</code> (count), <code>OCR1AH:OCR1AL</code> and <code>OCR1BH:OCR1BL</code> (compare registers), and <code>ICR1H:ICR1L</code> (Input Capture Register, which latches TCNT1 when a selected edge occurs on ICP1/PD6). Its control registers are <code>TCCR1A</code> (WGM11:WGM10, COM1A/COM1B) and <code>TCCR1B</code> (WGM13:WGM12, CS12:CS10, ICES1 input capture edge select, ICNC1 noise canceller). Interrupts are enabled by TOIE1, OCIE1A, OCIE1B, TICIE1 in <code>TIMSK</code>, with corresponding flags in <code>TIFR</code>. The AVR-GCC helper <code>&lt;util/delay.h&gt;</code> provides <code>_delay_ms()</code> and <code>_delay_us()</code> calibrated by defining <code>F_CPU</code>, which internally uses a busy-wait loop; for precise or non-blocking timing, hardware timers with interrupts are preferred.</p>
+<p><b>Delay calculation</b> is a core numerical skill. Let F_CPU be the CPU clock and N the timer prescaler. Then the timer increment (tick) period is <b>T_tick = N / F_CPU</b> seconds, and the tick frequency is <b>F_timer = F_CPU / N</b>. For an 8-bit timer in Normal mode, overflow occurs after <b>256 ticks</b>, so <b>T_overflow = 256 × N / F_CPU</b>, and the number of overflows needed for a desired delay D is <b>n = D / T_overflow</b>. To avoid fractional overflows, preload the timer with an initial value <b>TCNTn = 256 − (D × F_CPU) / N</b> (for one overflow), or more generally split D into an integer number of overflows plus a final preload. In <b>CTC mode</b>, the timer clears when TCNTn reaches OCRn, giving the much more flexible formula <b>T = (OCRn + 1) × N / F_CPU</b>, hence <b>OCRn = (D × F_CPU / N) − 1</b>.</p>
+<figure class="img-card"><img class="responsive" src="images/timer-programming.png" alt="Timer: Introduction, Timer vs Counter, SFRs, Delay Calculation"><figcaption class="img-caption">Timer 0/1/2 registers and delay calculation</figcaption></figure>
+<p>Worked example 1: ATmega16 at F_CPU = 1 MHz, Timer0 with prescaler 64 (CS02=0, CS01=1, CS00=1). T_tick = 64/1,000,000 = 64 µs; one full 8-bit overflow = 256 × 64 µs = 16.384 ms. For a 10 ms delay using CTC: OCR0 = (0.010 × 1,000,000 / 64) − 1 = 156.25 − 1 ≈ 155; actual delay = (155 + 1) × 64 µs = 9.984 ms (error 0.16%). Worked example 2: F_CPU = 16 MHz, Timer1 16-bit with prescaler 8, CTC for a 1 ms tick: OCR1A = (0.001 × 16,000,000 / 8) − 1 = 2000 − 1 = 1999; set TCCR1B = (1&lt;&lt;WGM12)|(1&lt;&lt;CS11), OCR1A = 1999, TIMSK = (1&lt;&lt;OCIE1A), sei(), and toggle an LED in <code>ISR(TIMER1_COMPA_vect)</code> — no CPU polling needed. For a 1-second delay with 16 MHz and prescaler 1024, Timer1 T_tick = 64 µs and 1 s needs 15625 ticks (OCR1A = 15624), well within the 16-bit limit of 65535; an 8-bit Timer0 cannot produce 1 s directly and must count multiple overflows in software.</p>
+<p>In <b>counter mode</b>, set the clock select bits to the external pin (e.g. TCCR0 = 0x07 selects T0 rising edge with no prescaler) and read TCNT0 to know how many events occurred; enable TOIE0 to generate an interrupt every 256 events for larger counts. Applications in this course include the single-digit event counter using an opto-interrupter feeding an external event/counter input and displaying the count on a seven-segment display, PWM motor speed control using OCR1A/OCR1B, and accurate periodic sampling of the LM35 sensor using a Timer1 compare-match interrupt.</p>
+<div style='overflow-x:auto'><table style='width:100%;border-collapse:collapse;font-size:13.5px;margin:12px 0'><thead><tr><th style='padding:8px;border:1px solid var(--border);background:var(--navy);color:#fff;text-align:left'>Register</th><th style='padding:8px;border:1px solid var(--border);background:var(--navy);color:#fff;text-align:left'>Timer</th><th style='padding:8px;border:1px solid var(--border);background:var(--navy);color:#fff;text-align:left'>Function</th></tr></thead><tbody><tr><td style='padding:8px;border:1px solid var(--border)'>TCNT0 / TCNT2</td><td style='padding:8px;border:1px solid var(--border)'>T0 / T2 (8-bit)</td><td style='padding:8px;border:1px solid var(--border)'>Holds current count value (0–255)</td></tr><tr><td style='padding:8px;border:1px solid var(--border)'>TCCR0 / TCCR2</td><td style='padding:8px;border:1px solid var(--border)'>T0 / T2</td><td style='padding:8px;border:1px solid var(--border)'>WGM mode, COM output mode, CS prescaler/clock source</td></tr><tr><td style='padding:8px;border:1px solid var(--border)'>OCR0 / OCR2</td><td style='padding:8px;border:1px solid var(--border)'>T0 / T2</td><td style='padding:8px;border:1px solid var(--border)'>Compare value for CTC and PWM duty cycle</td></tr><tr><td style='padding:8px;border:1px solid var(--border)'>TCNT1H:TCNT1L</td><td style='padding:8px;border:1px solid var(--border)'>T1 (16-bit)</td><td style='padding:8px;border:1px solid var(--border)'>16-bit count value (0–65535)</td></tr><tr><td style='padding:8px;border:1px solid var(--border)'>TCCR1A / TCCR1B</td><td style='padding:8px;border:1px solid var(--border)'>T1</td><td style='padding:8px;border:1px solid var(--border)'>WGM, COM, CS, ICES1 (capture edge), ICNC1</td></tr><tr><td style='padding:8px;border:1px solid var(--border)'>OCR1A/OCR1B, ICR1</td><td style='padding:8px;border:1px solid var(--border)'>T1</td><td style='padding:8px;border:1px solid var(--border)'>Compare registers and Input Capture Register</td></tr><tr><td style='padding:8px;border:1px solid var(--border)'>TIMSK / TIFR</td><td style='padding:8px;border:1px solid var(--border)'>All</td><td style='padding:8px;border:1px solid var(--border)'>Interrupt enable bits and pending flags (TOVn, OCFn, TICIE1)</td></tr></tbody></table></div>
+<h4>💻 Timer0 CTC — 10 ms delay by polling OCF0 (F_CPU = 1 MHz, prescaler 64)</h4><div class="code-wrap"><div class="code-head"><span>C — ATmega16 (AVR-GCC / Microchip Studio)</span><button class="copy-btn">Copy</button></div><pre><code>#include &lt;avr/io.h&gt;
+
+int main(void)
+{
+    DDRB |= (1 &lt;&lt; PB0);          // LED on PB0 as output
+    TCCR0 = (1 &lt;&lt; WGM01) | (1 &lt;&lt; CS01) | (1 &lt;&lt; CS00); // CTC, N=64
+    OCR0  = 155;                  // (10ms * 1MHz / 64) - 1 ≈ 155
+    while (1)
+    {
+        TCNT0 = 0;
+        while (!(TIFR &amp; (1 &lt;&lt; OCF0)));  // wait compare match
+        TIFR |= (1 &lt;&lt; OCF0);            // clear flag by writing 1
+        PORTB ^= (1 &lt;&lt; PB0);            // toggle LED every 10 ms
+    }
+}</code></pre></div>
+<h4>💻 Timer1 CTC — 1 ms interrupt tick (F_CPU = 16 MHz, prescaler 8)</h4><div class="code-wrap"><div class="code-head"><span>C — ATmega16 (AVR-GCC / Microchip Studio)</span><button class="copy-btn">Copy</button></div><pre><code>#include &lt;avr/io.h&gt;
+#include &lt;avr/interrupt.h&gt;
+
+ISR(TIMER1_COMPA_vect)   // called every 1 ms
+{
+    PORTB ^= (1 &lt;&lt; PB0);
+}
+
+int main(void)
+{
+    DDRB |= (1 &lt;&lt; PB0);
+    TCCR1B = (1 &lt;&lt; WGM12) | (1 &lt;&lt; CS11); // CTC, prescaler 8
+    OCR1A = 1999;                 // (0.001*16e6/8) - 1
+    TIMSK = (1 &lt;&lt; OCIE1A);        // enable compare A interrupt
+    sei();                        // global interrupt enable
+    while (1);                    // background work; timer runs autonomously
+}</code></pre></div>
+<div class="keypoints"><h4>⭐ Exam Key Points</h4><ul><li>Tick period T_tick = N / F_CPU; prescalers N = 1, 8, 64, 256, 1024.</li><li>Normal mode 8-bit overflow period = 256·N/F_CPU; preload = 256 − (D·F_CPU/N).</li><li>CTC mode: OCRn = (D·F_CPU/N) − 1 (more accurate, avoids fractional overflows).</li><li>TIFR flags are cleared by writing <b>1</b> to them (not 0).</li><li>16-bit TCNT1/OCR1 must be written high byte first in assembly; in C use the 16-bit name.</li><li>Counter mode uses external pin T0/PB0, T1/PD6, T2/PC6 (CSn=111/110).</li></ul></div></div>
+<div id="briefBox" class="brief-box" style="display:none"><h4>⚡ Brief Summary</h4><p><b>Timer vs Counter:</b> Timer counts internal F_CPU/N pulses (measures time); Counter counts external pulses on T0/PB0, T1/PD6 or T2/PC6 (counts events). <b>ATmega16 timers:</b> TCNT0/TCCR0/OCR0 (8-bit), TCNT1H:L/TCCR1A/B/OCR1AH:L/OCR1BH:L/ICR1H:L (16-bit + input capture), TCNT2/TCCR2/OCR2 (8-bit + async clock); interrupts via TIMSK/TIFR (TOVn, OCFn). <b>Formulas:</b> T_tick = N/F_CPU; Normal 8-bit overflow = 256·N/F_CPU; preload = 256 − (D·F_CPU/N); CTC: D = (OCRn+1)·N/F_CPU ⇒ OCRn = D·F_CPU/N − 1. Example: 16 MHz, N=8, 1 ms ⇒ OCR1A = 1999. Prescalers: 1, 8, 64, 256, 1024.</p></div>
+<h3 class="sec">✅ Self-Check MCQs</h3>
+<div class="mcq" data-correct="0"><p>With F_CPU = 16 MHz and prescaler 8, the Timer1 tick period is:</p><span class="opt" data-val="0">A. 0.5 µs</span><span class="opt" data-val="1">B. 1 µs</span><span class="opt" data-val="2">C. 8 µs</span><span class="opt" data-val="3">D. 64 µs</span><div class="mcq-feedback"></div><div style="font-size:12px;color:var(--muted)">T_tick = N/F_CPU = 8/16 MHz = 0.5 µs; 2000 ticks = 1 ms ⇒ OCR1A = 1999.</div></div>
+<div class="mcq" data-correct="1"><p>To generate a 1 ms CTC interrupt at 16 MHz with N = 8, OCR1A should be:</p><span class="opt" data-val="0">A. 999</span><span class="opt" data-val="1">B. 1999</span><span class="opt" data-val="2">C. 15624</span><span class="opt" data-val="3">D. 255</span><div class="mcq-feedback"></div><div style="font-size:12px;color:var(--muted)">OCR1A = (0.001 × 16×10⁶ / 8) − 1 = 1999.</div></div>
+<div class="mcq" data-correct="1"><p>Which bit selects external event counting on Timer0?</p><span class="opt" data-val="0">A. CS00 only</span><span class="opt" data-val="1">B. CS02:CS00 = 110 or 111</span><span class="opt" data-val="2">C. WGM01</span><span class="opt" data-val="3">D. OCIE0</span><div class="mcq-feedback"></div><div style="font-size:12px;color:var(--muted)">Clock select 110 = falling edge, 111 = rising edge on T0/PB0.</div></div>
+<label class="check-done"><input type="checkbox" id="markDone"> <span><b>Mark this topic as completed</b> — your progress is saved in this browser.</span></label>
+<div class="nav-prev-next"><a class="nav-card" href="u2-08.html"><small>← Previous</small><b>2.8 Peripherals in AVR (ATmega16)</b></a><a class="nav-card" href="u2-10.html" style="text-align:right"><small>Next →</small><b>2.10 Basics of Serial Communication</b></a></div>
+    </div>
+    <div class="footer">
+      <b>Embedded System Design — Detailed Notes (ATmega16)</b> • For students of NEP 2.0 New Arts, Commerce and Science College, Ahmednagar (Autonomous) only • B.Sc. Electronic Science Sem VI (DSC-18 BSES363T)<br>
+      <a href="index.html">← Back to Home / Index</a> • Made for classroom learning • Images: educational use
+    </div>
+  </main>
+</div>
+<button id="toTop" title="Back to top">↑</button>
+<script>// Interactive Notes - Embedded System Design
+document.addEventListener('DOMContentLoaded', function(){
+  // Dark mode
+  var themeBtn = document.getElementById('themeBtn');
+  var saved = localStorage.getItem('esd-theme');
+  if(saved==='dark'){ document.documentElement.setAttribute('data-theme','dark'); if(themeBtn) themeBtn.textContent='☀️'; }
+  if(themeBtn){ themeBtn.addEventListener('click', function(){
+    var cur = document.documentElement.getAttribute('data-theme');
+    if(cur==='dark'){ document.documentElement.removeAttribute('data-theme'); localStorage.setItem('esd-theme','light'); themeBtn.textContent='🌙'; }
+    else{ document.documentElement.setAttribute('data-theme','dark'); localStorage.setItem('esd-theme','dark'); themeBtn.textContent='☀️'; }
+  });}
+  // Sidebar toggle
+  var ham = document.getElementById('hamburger');
+  var side = document.getElementById('sidebar');
+  if(ham && side){ ham.addEventListener('click', function(){ side.classList.toggle('open'); }); }
+  // Search filter
+  var search = document.getElementById('searchBox');
+  if(search){ search.addEventListener('input', function(){
+    var q = search.value.toLowerCase();
+    document.querySelectorAll('.side-link').forEach(function(el){
+      el.style.display = el.textContent.toLowerCase().includes(q) ? 'flex' : 'none';
+    });
+    document.querySelectorAll('.unit-group').forEach(function(g){
+      var any = false;
+      g.querySelectorAll('.side-link').forEach(function(el){ if(el.style.display!=='none') any=true; });
+      g.style.display = any ? 'block' : 'none';
+    });
+  });}
+  // Tabs Brief / Detailed
+  var briefBtn = document.getElementById('briefBtn');
+  var detailBtn = document.getElementById('detailBtn');
+  var briefBox = document.getElementById('briefBox');
+  var detailBox = document.getElementById('detailBox');
+  function showBrief(){ if(briefBox) briefBox.style.display='block'; if(detailBox) detailBox.style.display='none'; if(briefBtn) briefBtn.classList.add('active'); if(detailBtn) detailBtn.classList.remove('active'); }
+  function showDetail(){ if(briefBox) briefBox.style.display='none'; if(detailBox) detailBox.style.display='block'; if(detailBtn) detailBtn.classList.add('active'); if(briefBtn) briefBtn.classList.remove('active'); }
+  if(briefBtn) briefBtn.addEventListener('click', showBrief);
+  if(detailBtn) detailBtn.addEventListener('click', showDetail);
+  // Copy code
+  document.querySelectorAll('.copy-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var wrap = btn.closest('.code-wrap');
+      var code = wrap ? wrap.querySelector('code') : null;
+      if(code){ navigator.clipboard.writeText(code.innerText).then(function(){ btn.textContent='Copied ✓'; setTimeout(function(){btn.textContent='Copy';},1500); }); }
+    });
+  });
+  // MCQ
+  document.querySelectorAll('.mcq').forEach(function(mcq){
+    var correct = mcq.getAttribute('data-correct');
+    var fb = mcq.querySelector('.mcq-feedback');
+    mcq.querySelectorAll('.opt').forEach(function(opt){
+      opt.addEventListener('click', function(){
+        mcq.querySelectorAll('.opt').forEach(function(o){ o.classList.remove('correct','wrong'); });
+        if(opt.getAttribute('data-val')===correct){ opt.classList.add('correct'); if(fb){ fb.textContent='✓ Correct! Well done.'; fb.style.color='#16a34a'; } }
+        else{ opt.classList.add('wrong'); if(fb){ fb.textContent='✗ Not correct. Try again — see Detailed Notes above.'; fb.style.color='#dc2626'; } }
+      });
+    });
+  });
+  // Mark complete + progress
+  var doneKey = 'esd-done-';
+  var pageId = document.body.getAttribute('data-page');
+  var check = document.getElementById('markDone');
+  function refreshDone(){
+    var total = document.querySelectorAll('.side-link').length;
+    var done = 0;
+    document.querySelectorAll('.side-link').forEach(function(el){
+      var id = el.getAttribute('data-id');
+      if(id && localStorage.getItem(doneKey+id)==='1'){ el.classList.add('done'); done++; }
+    });
+    var fill = document.getElementById('progressFill');
+    var txt = document.getElementById('progressText');
+    if(fill && total>0){ var pct = Math.round(done/total*100); fill.style.width = pct+'%'; if(txt) txt.textContent = done+' / '+total+' topics completed ('+pct+'%)'; }
+    if(check && pageId){ check.checked = localStorage.getItem(doneKey+pageId)==='1'; }
+  }
+  if(check && pageId){ check.addEventListener('change', function(){ localStorage.setItem(doneKey+pageId, check.checked?'1':'0'); refreshDone(); }); }
+  refreshDone();
+  // Back to top
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){ if(toTop){ toTop.style.display = window.scrollY>400 ? 'block':'none'; } });
+  if(toTop){ toTop.addEventListener('click', function(){ window.scrollTo({top:0,behavior:'smooth'}); }); }
+  // Print
+  var printBtn = document.getElementById('printBtn');
+  if(printBtn){ printBtn.addEventListener('click', function(){ window.print(); }); }
+});
+</script>
+</body>
+</html>
